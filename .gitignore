@@ -1,0 +1,16 @@
+# Documents de travail et fichiers sources originaux (non publiés : dépôt public)
+/Cahier_des_charges_JARAAF_site_internet.pdf
+/image0.png
+/JARAAF_photo_*.png
+
+# Système / éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Secrets (jamais dans le dépôt)
+.env
+.env.*
+!.env.example

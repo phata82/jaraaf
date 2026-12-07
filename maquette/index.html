@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JARAAF — Les parfums de la mémoire · Maison de parfum de niche</title>
+  <meta name="description" content="JARAAF, maison de parfum de niche. Une identité olfactive africaine contemporaine. Découvrez GOWE, première création : une mémoire que l'on porte.">
+  <meta name="theme-color" content="#0E0C0A">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JARAAF — Les parfums de la mémoire">
+  <meta property="og:description" content="GOWE : une mémoire que l'on porte.">
+  <meta property="og:image" content="assets/img/JARAAF_photo_1_banniere_accueil.png">
+  <link rel="alternate" hreflang="fr" href="#">
+  <link rel="alternate" hreflang="en" href="#">
+  <link rel="icon" href="assets/img/embleme-or.png">
+  <!-- Maquette : polices Google. En production, auto-hébergées (RGPD + performance). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/JARAAF_photo_1_banniere_accueil.png">
+  <link rel="stylesheet" href="assets/css/maquette.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "JARAAF",
+    "slogan": "Les parfums de la mémoire",
+    "description": "Maison de parfum de niche – luxe contemporain.",
+    "logo": "assets/img/logo-or.png"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- Motif géométrique partagé (inspiré des bas-reliefs triangulaires du coffret GOWE) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <pattern id="motif-tri" width="84" height="72" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M0 72 42 0 84 72Z"/>
+          <path d="M14 64 42 16 70 64Z"/>
+          <path d="M28 56 42 32 56 56Z"/>
+          <path d="M42 0 84 0 63 36Z" opacity=".6"/>
+        </g>
+      </pattern>
+    </defs>
+  </svg>
+
+  <!-- ============ EN-TÊTE ============ -->
+  <header class="entete" id="entete">
+    <div class="entete__gauche">
+      <button class="burger" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu">
+        <span></span><span></span>
+      </button>
+      <nav class="entete__nav" aria-label="Navigation principale">
+        <a href="#maison">La Maison</a>
+        <a href="#gowe">Nos créations</a>
+        <a href="#boutique">Boutique</a>
+        <a href="#journal">Journal</a>
+      </nav>
+    </div>
+    <a class="entete__marque" href="#" aria-label="JARAAF — accueil">
+      <img src="assets/img/embleme-or.png" alt="JARAAF" width="642" height="889">
+    </a>
+    <div class="entete__outils">
+      <a class="masque-mobile" href="#pro">Professionnels</a>
+      <span class="langue masque-mobile" role="group" aria-label="Langue">
+        <button aria-current="true" lang="fr">FR</button>
+        <button lang="en" data-note="Version anglaise : Phase 2">EN</button>
+      </span>
+      <a class="masque-mobile" href="#" aria-label="Espace client">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+      </a>
+      <a class="panier" href="#" aria-label="Panier, 0 article">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="panier__compte">0</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Menu mobile plein écran -->
+  <div class="menu-mobile" id="menu-mobile" aria-hidden="true">
+    <ol>
+      <li><a href="#maison">La Maison</a></li>
+      <li><a href="#gowe">Nos créations</a></li>
+      <li><a href="#boutique">Boutique</a></li>
+      <li><a href="#journal">Journal</a></li>
+      <li><a href="#pro">Professionnels</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+    <div class="menu-mobile__pied">
+      <a href="#">Espace client</a>
+      <span><span style="color:var(--or)">FR</span> · EN</span>
+    </div>
+  </div>
+
+  <main id="contenu">
+
+    <!-- ============ 1. BANNIÈRE IMMERSIVE ============ -->
+    <section class="banniere" aria-labelledby="titre-banniere">
+      <div class="banniere__media">
+        <img src="assets/img/JARAAF_photo_1_banniere_accueil.png" alt="Le flacon GOWE posé sur un bloc de pierre, devant une arche sculptée de motifs géométriques, dans une lumière dorée." width="765" height="508" fetchpriority="high">
+      </div>
+      <p class="note-hd" data-note="Visuel fourni : 765 px de large. Version HD (≥ 2 560 px) nécessaire pour la production."></p>
+      <div class="banniere__voile"></div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <div class="banniere__contenu">
+        <img class="banniere__logo revele" src="assets/img/logo-or.png" alt="JARAAF" width="878" height="1191">
+        <h1 id="titre-banniere" class="revele" data-delai="1"><span class="sr-only">JARAAF — </span>Les parfums de la mémoire</h1>
+        <p class="banniere__sous revele" data-delai="2">Maison de parfum de niche — luxe contemporain</p>
+        <div class="banniere__actions revele" data-delai="3">
+          <a class="btn btn--plein" href="#gowe">Découvrir GOWE <span class="fleche"></span></a>
+          <a class="lien" href="#boutique">Accéder à la boutique <span class="fleche"></span></a>
+        </div>
+      </div>
+      <span class="defiler" aria-hidden="true">Défiler</span>
+    </section>
+
+    <!-- ============ 2. MANIFESTE ============ -->
+    <section class="manifeste" aria-label="Manifeste">
+      <div class="manifeste__motif" aria-hidden="true">
+        <svg class="motif"><rect width="100%" height="100%" fill="url(#motif-tri)"/></svg>
+      </div>
+      <div class="ornement revele" aria-hidden="true"><i></i></div>
+      <blockquote class="revele" data-delai="1">
+        <p>Faire émerger une identité olfactive <em>africaine et contemporaine</em> au cœur de la parfumerie de luxe.</p>
+      </blockquote>
+      <p class="manifeste__signature revele" data-delai="2">JARAAF — Les parfums de la mémoire</p>
+    </section>
+
+    <!-- ============ 3. CHAPITRE I — LA MAISON ============ -->
+    <section class="chapitre maison" id="maison" aria-labelledby="titre-maison">
+      <div class="chapitre__grille">
+        <figure class="revele" style="margin:0">
+          <div class="arche">
+            <img src="assets/img/JARAAF_photo_3_univers_olfactif.png" alt="Volutes d'encens s'élevant d'une coupe en terre sculptée, près d'un morceau de bois et du flacon GOWE." width="765" height="509" loading="lazy">
+          </div>
+          <figcaption class="legende">Univers olfactif de GOWE</figcaption>
+        </figure>
+
+        <div>
+          <span class="numero revele">Chapitre I</span>
+          <p class="surtitre revele">La Maison</p>
+          <h2 class="titre revele" id="titre-maison">Là où naissent <em>les souvenirs</em></h2>
+          <p class="chapo revele" data-delai="1" data-note="Texte issu du cahier des charges (§1). Récit complet du fondateur : à fournir.">
+            JARAAF s'appuie sur une histoire personnelle, culturelle et familiale : les souvenirs d'enfance, la transmission, et ces senteurs d'encens qui ont marqué l'histoire de son fondateur.
+          </p>
+
+          <ol class="piliers revele" data-delai="2" data-note="Proposition éditoriale à valider par JARAAF.">
+            <li><b>i.</b><div><h3>Souvenir</h3><p>Les parfums de l'enfance, intacts, retrouvés en un seul souffle.</p></div></li>
+            <li><b>ii.</b><div><h3>Transmission</h3><p>Ce qui se confie d'une génération à l'autre, et que l'on choisit de porter.</p></div></li>
+            <li><b>iii.</b><div><h3>Encens</h3><p>La fumée lente qui habite les maisons et dont le souvenir ne s'efface pas.</p></div></li>
+          </ol>
+
+          <a class="lien revele" href="#">Découvrir la Maison <span class="fleche"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. CHAPITRE II — GOWE ============ -->
+    <section class="chapitre gowe" id="gowe" aria-labelledby="titre-gowe">
+      <div class="chapitre__grille">
+        <div class="gowe__media revele">
+          <span class="gowe__cadre" aria-hidden="true"></span>
+          <img src="assets/img/JARAAF_photo_2_flacon_coffret.png" alt="Flacon GOWE en verre fumé ambré, bouchon doré, à côté de son coffret noir orné du logo JARAAF et de motifs géométriques en relief." width="765" height="508" loading="lazy">
+        </div>
+
+        <div>
+          <span class="numero revele">Chapitre II</span>
+          <p class="surtitre revele">Première création</p>
+          <p class="gowe__nom revele" aria-hidden="true">Gowe</p>
+          <h2 class="titre revele" id="titre-gowe"><span class="sr-only">GOWE : </span>Une mémoire <em>que l'on porte.</em></h2>
+          <p class="chapo revele" data-delai="1" data-note="Proposition de texte. Description olfactive : à fournir.">
+            Première création de la maison, GOWE ouvre le récit de JARAAF : un parfum pensé comme un souvenir que l'on garde sur soi.
+          </p>
+
+          <dl class="fiche revele" data-delai="2">
+            <div><dt>Famille olfactive</dt><dd class="a-confirmer" data-note="Après validation de la formule définitive (CDC §4)">À confirmer</dd></div>
+            <div><dt>Notes</dt><dd class="a-confirmer" data-note="Après validation de la formule définitive (CDC §4)">À confirmer</dd></div>
+            <div><dt>Concentration</dt><dd class="a-confirmer" data-note="Information à fournir">À confirmer</dd></div>
+            <div><dt>Contenance</dt><dd class="a-confirmer" data-note="Information à fournir">À confirmer</dd></div>
+          </dl>
+
+          <div class="gowe__actions revele" data-delai="3">
+            <a class="btn btn--sombre" href="#">Découvrir la création <span class="fleche"></span></a>
+            <a class="lien" href="#boutique">Voir en boutique <span class="fleche"></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. INTERLUDE ÉDITORIAL ============ -->
+    <section class="interlude" aria-labelledby="titre-interlude">
+      <div class="interlude__media" data-parallaxe>
+        <img src="assets/img/JARAAF_photo_4_visuel_editorial.png" alt="Le flacon GOWE sur une table de pierre, dans la lumière rasante d'une arche ouverte, près d'un panneau sculpté de triangles." width="765" height="509" loading="lazy">
+      </div>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="interlude__texte">
+        <p class="surtitre revele">Inspiration</p>
+        <h2 class="titre revele" id="titre-interlude">L'Afrique d'aujourd'hui, <em>dans la lumière</em></h2>
+        <p class="chapo revele" data-delai="1">Architecture, matière et lumière : JARAAF revendique une identité africaine contemporaine, élégante, singulière et ouverte sur le monde.</p>
+        <a class="lien revele" data-delai="2" href="#journal">Lire le Journal <span class="fleche"></span></a>
+      </div>
+    </section>
+
+    <!-- ============ 6. CHAPITRE III — BOUTIQUE ============ -->
+    <section class="chapitre boutique" id="boutique" aria-labelledby="titre-boutique">
+      <div class="boutique__entete">
+        <div>
+          <span class="numero revele">Chapitre III</span>
+          <p class="surtitre revele">La Boutique</p>
+          <h2 class="titre revele" id="titre-boutique">Entrer dans <em>la maison</em></h2>
+        </div>
+        <a class="lien revele" href="#">Toute la boutique <span class="fleche"></span></a>
+      </div>
+
+      <div class="boutique__grille">
+        <article class="carte-produit revele">
+          <div class="carte-produit__media">
+            <span class="etiquette">Première création</span>
+            <img src="assets/img/JARAAF_photo_2_flacon_coffret.png" alt="Flacon GOWE et son coffret noir." width="765" height="508" loading="lazy">
+          </div>
+          <div class="carte-produit__infos">
+            <p class="surtitre" style="margin-bottom:.75rem">Parfum</p>
+            <h3>Gowe</h3>
+            <p style="font-family:var(--f-display);font-style:italic;font-size:1.15rem">Une mémoire que l'on porte.</p>
+            <p><span class="a-confirmer" data-note="Concentration à fournir">Concentration à confirmer</span> · <span class="a-confirmer" data-note="Contenance à fournir">contenance à confirmer</span></p>
+            <div class="carte-produit__pied">
+              <span class="prix a-confirmer" data-note="Prix TTC à fournir — aucun prix inventé">Prix TTC à confirmer</span>
+              <a class="btn" href="#">Découvrir <span class="fleche"></span></a>
+            </div>
+          </div>
+        </article>
+
+        <div class="a-venir revele" data-delai="1" data-note="Emplacement prévu pour l'évolutivité (CDC §11) : coffrets, éditions limitées. À masquer si non souhaité.">
+          <div class="motif-fond" aria-hidden="true"><svg class="motif" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#motif-tri)"/></svg></div>
+          <div class="ornement" aria-hidden="true"><i></i></div>
+          <h3>Les prochains chapitres</h3>
+          <p>Nouvelles créations, coffrets et éditions limitées<br>trouveront ici leur place.</p>
+        </div>
+      </div>
+
+      <ul class="engagements">
+        <li class="revele">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <div><h3>Paiement sécurisé</h3><p>Carte bancaire, transactions chiffrées et authentifiées.</p></div>
+        </li>
+        <li class="revele" data-delai="1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
+          <div><h3>Livraison</h3><p>En France, puis à l'international. <span class="a-confirmer" data-note="Zones, transporteurs, délais et tarifs à fournir">Zones et délais à confirmer.</span></p></div>
+        </li>
+        <li class="revele" data-delai="2">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/></svg>
+          <div><h3>Service client</h3><p>Une réponse attentive à chaque question, avant et après votre commande.</p></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ 7. CHAPITRE IV — JOURNAL ============ -->
+    <section class="chapitre journal" id="journal" aria-labelledby="titre-journal">
+      <span class="numero revele">Chapitre IV</span>
+      <p class="surtitre revele">Le Journal</p>
+      <h2 class="titre revele" id="titre-journal">Récits, <em>coulisses</em> et patrimoine</h2>
+      <p class="chapo revele" data-delai="1">Le carnet de la maison : ce qui inspire JARAAF, la façon dont naissent ses créations, et la richesse du patrimoine olfactif africain.</p>
+
+      <div class="journal__grille" data-note="Les quatre rubriques du CDC (§4). Aucun article fictif : premiers textes à rédiger.">
+        <a class="article revele" href="#">
+          <div class="article__media"><img src="assets/img/JARAAF_photo_3_univers_olfactif.png" alt="" loading="lazy" style="object-position:22% 50%"></div>
+          <span class="article__rubrique">Rubrique</span>
+          <h3>Histoires &amp; inspirations</h3>
+          <p>Les souvenirs, les lieux et les gestes qui deviennent parfums.</p>
+          <span class="article__statut">Premiers récits à paraître</span>
+        </a>
+        <a class="article article--motif revele" data-delai="1" href="#">
+          <div class="article__media" aria-hidden="true"><svg class="motif"><rect width="100%" height="100%" fill="url(#motif-tri)"/></svg></div>
+          <span class="article__rubrique">Rubrique</span>
+          <h3>Coulisses de la création</h3>
+          <p>De l'intuition à la formule, le temps long d'un parfum.</p>
+          <span class="article__statut">Premiers récits à paraître</span>
+        </a>
+        <a class="article revele" data-delai="2" href="#">
+          <div class="article__media"><img src="assets/img/JARAAF_photo_4_visuel_editorial.png" alt="" loading="lazy" style="object-position:8% 50%"></div>
+          <span class="article__rubrique">Rubrique</span>
+          <h3>Patrimoine olfactif africain</h3>
+          <p>Matières, rituels et savoir-faire, regardés avec un œil d'aujourd'hui.</p>
+          <span class="article__statut">Premiers récits à paraître</span>
+        </a>
+        <a class="article revele" data-delai="3" href="#">
+          <div class="article__media"><img src="assets/img/JARAAF_photo_1_banniere_accueil.png" alt="" loading="lazy" style="object-position:92% 50%"></div>
+          <span class="article__rubrique">Rubrique</span>
+          <h3>Actualités de la maison</h3>
+          <p>Lancements, rencontres et nouvelles de JARAAF.</p>
+          <span class="article__statut">Premiers récits à paraître</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ 8. ESPACE PROFESSIONNEL ============ -->
+    <section class="chapitre pro" id="pro" aria-labelledby="titre-pro">
+      <div class="pro__grille">
+        <div>
+          <p class="surtitre revele">Espace professionnel</p>
+          <h2 class="titre revele" id="titre-pro">Faire voyager <em>la maison</em></h2>
+          <p class="chapo revele" data-delai="1">JARAAF étudie les collaborations avec des distributeurs, parfumeries, concept stores et partenaires commerciaux, en France et à l'international.</p>
+        </div>
+        <div class="revele" data-delai="2">
+          <ul class="pro__liste" style="margin-bottom:2rem">
+            <li>Distributeurs</li><li>Parfumeries</li><li>Concept stores</li><li>Partenaires</li>
+          </ul>
+          <a class="btn" href="#">Demande de collaboration <span class="fleche"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 9. LETTRE DE LA MAISON ============ -->
+    <section class="chapitre lettre" id="contact" aria-labelledby="titre-lettre">
+      <div class="ornement revele" aria-hidden="true"><i></i></div>
+      <p class="surtitre revele">La lettre de la maison</p>
+      <h2 class="titre revele" id="titre-lettre">Recevoir les <em>prochains chapitres</em></h2>
+      <p class="chapo revele" style="margin-inline:auto" data-delai="1">Lancements, récits du Journal et invitations, quelques fois par an.</p>
+      <form class="revele" data-delai="2" id="form-lettre" novalidate>
+        <div class="champ">
+          <label class="sr-only" for="courriel">Adresse e-mail</label>
+          <input id="courriel" name="courriel" type="email" autocomplete="email" placeholder="Votre adresse e-mail" required>
+          <button type="submit">S'inscrire</button>
+        </div>
+        <label class="consentement">
+          <input type="checkbox" name="consentement" required>
+          <span>J'accepte de recevoir la lettre de JARAAF. Désinscription possible à tout moment. Voir notre <a href="#" style="text-decoration:underline">politique de confidentialité</a>.</span>
+        </label>
+        <p class="message-form" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- ============ PIED DE PAGE ============ -->
+  <footer class="pied">
+    <div class="pied__haut">
+      <div class="pied__marque">
+        <img src="assets/img/logo-or.png" alt="JARAAF" width="878" height="1191" loading="lazy">
+        <p>Les parfums de la mémoire.</p>
+      </div>
+      <div class="pied__colonnes">
+        <nav aria-labelledby="p-maison"><h2 id="p-maison">La Maison</h2>
+          <ul><li><a href="#">Histoire</a></li><li><a href="#">Vision du fondateur</a></li><li><a href="#">Inspiration</a></li><li><a href="#">Philosophie</a></li></ul></nav>
+        <nav aria-labelledby="p-boutique"><h2 id="p-boutique">Boutique</h2>
+          <ul><li><a href="#">GOWE</a></li><li><a href="#">Catalogue</a></li><li><a href="#">Livraison &amp; retours</a></li><li><a href="#">Espace client</a></li></ul></nav>
+        <nav aria-labelledby="p-contact"><h2 id="p-contact">Échanger</h2>
+          <ul><li><a href="#">Journal</a></li><li><a href="#">Espace professionnel</a></li><li><a href="#">Contact</a></li><li><a href="#">Service client</a></li></ul></nav>
+        <nav aria-labelledby="p-legal"><h2 id="p-legal">Informations</h2>
+          <ul><li><a href="#">Mentions légales</a></li><li><a href="#">Conditions générales de vente</a></li><li><a href="#">Confidentialité</a></li><li><a href="#">Cookies</a></li><li><a href="#">Rétractation &amp; garanties</a></li></ul></nav>
+      </div>
+    </div>
+    <div class="pied__bas">
+      <span>© 2026 JARAAF. Tous droits réservés.</span>
+      <span class="a-confirmer" data-note="Comptes réseaux sociaux à fournir">Instagram · Réseaux sociaux à confirmer</span>
+      <span class="selecteur" data-note="Architecture multidevise : autres devises activables depuis le back-office">France · EUR € · Français</span>
+    </div>
+  </footer>
+
+  <!-- ============ CONSENTEMENT COOKIES (RGPD) ============ -->
+  <aside class="cookies" id="cookies" aria-labelledby="titre-cookies" role="dialog" aria-modal="false">
+    <h2 id="titre-cookies">Votre confidentialité</h2>
+    <p>Nous utilisons des cookies nécessaires au fonctionnement du site et, avec votre accord, des cookies de mesure d'audience. Vous pouvez modifier votre choix à tout moment.</p>
+    <div class="cookies__actions">
+      <button class="refuser" type="button">Tout refuser</button>
+      <button class="accepter" type="button">Tout accepter</button>
+      <button class="preferences" type="button">Personnaliser</button>
+    </div>
+  </aside>
+
+  <button class="bascule-notes" type="button" aria-pressed="false">Annotations</button>
+
+  <script src="assets/js/maquette.js" defer></script>
+</body>
+</html>
