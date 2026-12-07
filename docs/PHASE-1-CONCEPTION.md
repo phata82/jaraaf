@@ -299,6 +299,12 @@ Ouvrir `maquette/index.html` dans un navigateur (redimensionner la fenêtre pour
 | 10 | Pied de page | Navigation, légal, langue/devise (France · EUR), réseaux sociaux |
 | — | Bandeau cookies | « Refuser » aussi visible qu'« Accepter » (RGPD) |
 
+### 7.1 Mise à jour : alignement sur le prototype Figma « JARAF »
+
+La page d'accueil reprend désormais la structure du prototype (écran « Accueil — FR ») tout en gardant le fond sombre et les photos actuels : bandeau d'annonce, en-tête (Espace pro, Contact, FR/EN, recherche, compte, panier), bannière, manifeste, bloc produit GOWE (notes tête / cœur / fond, prix, ajout au panier), « Entrer dans la Maison » (3 cartes), « Récits de la Maison », bande d'engagements, lettre de la Maison et pied de page à 4 colonnes. La fenêtre de recherche du prototype est également intégrée.
+
+Les données du prototype marquées « fictives » (prix 210 € / 145 €, notes olfactives, livraison offerte dès 150 €, échantillon offert, moyens de paiement, articles du Journal) **ne sont pas publiées** : elles restent « À confirmer » et sont citées dans les annotations, en attente de validation par JARAAF.
+
 Ce que la maquette **ne fait pas** volontairement : aucun formulaire n'envoie de données, aucun paiement, aucun prix affiché.
 
 ---
