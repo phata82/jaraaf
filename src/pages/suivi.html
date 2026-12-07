@@ -1,0 +1,38 @@
+<!-- titre: Suivre une commande — JARAAF -->
+<!-- description: Suivez votre commande JARAAF avec votre numéro de commande et votre adresse e-mail. -->
+<!-- actif: compte -->
+
+    <section class="page-entete" aria-labelledby="titre-page">
+      <nav class="ariane revele" aria-label="Fil d'Ariane"><ol><li><a href="index.html">Accueil</a></li><li aria-current="page">Suivre une commande</li></ol></nav>
+      <p class="surtitre revele">Service client</p>
+      <h1 class="titre revele" id="titre-page">Suivre <em>une commande</em></h1>
+    </section>
+
+    <section class="suivi" aria-label="Suivi de commande">
+      <div class="panneau">
+        <h2>Retrouver ma commande</h2>
+        <form class="formulaire" data-form-demo novalidate>
+          <div class="groupe plein"><label for="s-num">N° de commande *</label><input id="s-num" name="numero" autocomplete="off" required><span class="erreur" aria-live="polite"></span></div>
+          <div class="groupe plein"><label for="s-email">E-mail *</label><input id="s-email" name="email" type="email" autocomplete="email" required><span class="erreur" aria-live="polite"></span></div>
+          <p class="message-form plein" role="status" aria-live="polite"></p>
+          <div class="plein"><button class="btn btn--plein btn--large" type="submit">Rechercher</button></div>
+        </form>
+        <div class="succes" hidden data-succes tabindex="-1">
+          <h2>Recherche reçue</h2>
+          <p>Maquette : aucune commande n'existe encore. En production, le statut de la commande s'affichera ici.</p>
+        </div>
+      </div>
+
+      <div class="panneau" data-note="Prototype : commande fictive JRF-24118 de « Claire », 250,20 €, dates du 07/12/2026. Non reprise : seules les étapes sont présentées.">
+        <div class="panneau__tete"><h2>Étapes d'une commande</h2><span class="pastille">Exemple</span></div>
+        <ol class="jalons">
+          <li class="fait"><b>Commande reçue</b><span>Confirmation envoyée par e-mail</span></li>
+          <li class="fait"><b>Paiement confirmé</b><span>Validé par le prestataire de paiement</span></li>
+          <li class="en-cours"><b>En préparation à l'atelier</b><span>Emballage dans l'écrin signature</span></li>
+          <li><b>Expédiée</b><span>Numéro de suivi communiqué à l'expédition</span></li>
+          <li><b>Livrée</b><span>Date estimée affichée selon le transporteur</span></li>
+        </ol>
+        <p class="encart"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+          <span>Transporteurs et délais à confirmer par la Maison.</span></p>
+      </div>
+    </section>

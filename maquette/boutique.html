@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boutique — JARAAF · Parfums, coffrets, échantillons</title>
+  <meta name="description" content="La boutique JARAAF : GOWE, coffret et échantillon. Prix affichés TTC.">
+  <meta name="theme-color" content="#0E0C0A">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Boutique — JARAAF · Parfums, coffrets, échantillons">
+  <meta property="og:description" content="La boutique JARAAF : GOWE, coffret et échantillon. Prix affichés TTC.">
+  <meta property="og:image" content="assets/img/JARAAF_photo_1_banniere_accueil.png">
+  <link rel="alternate" hreflang="fr" href="boutique.html">
+  <link rel="icon" href="assets/img/embleme-or.png">
+  <!-- Maquette : polices Google. En production, auto-hébergées (RGPD + performance). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/maquette.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/boutique.css">
+</head>
+<body data-page="boutique">
+  <!-- Fichier généré par outils/generer-pages.sh à partir de src/pages/boutique.html : modifier la source, pas ce fichier. -->
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <pattern id="motif-tri" width="84" height="72" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M0 72 42 0 84 72Z"/><path d="M14 64 42 16 70 64Z"/><path d="M28 56 42 32 56 56Z"/><path d="M42 0 84 0 63 36Z" opacity=".6"/>
+        </g>
+      </pattern>
+    </defs>
+  </svg>
+
+  <div class="haut" id="haut">
+    <p class="annonce" data-note="Prototype : « Livraison offerte en France dès 150 € · Échantillon GOWE offert ». Offres à confirmer par JARAAF avant affichage.">GOWE · Première création de la Maison JARAAF</p>
+    <header class="entete">
+      <div class="entete__gauche">
+        <button class="burger" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><span></span><span></span></button>
+        <nav class="entete__nav" aria-label="Navigation principale">
+          <a href="maison.html">La Maison</a>
+          <a href="creations.html">Nos créations</a>
+          <a href="boutique.html" aria-current="page">Boutique</a>
+          <a href="journal.html">Journal</a>
+        </nav>
+      </div>
+      <a class="entete__marque" href="index.html" aria-label="JARAAF — accueil"><img src="assets/img/embleme-or.png" alt="JARAAF" width="642" height="889"></a>
+      <div class="entete__outils">
+        <a class="masque-mobile" href="professionnels.html">Espace pro</a>
+        <a class="masque-mobile" href="contact.html">Contact</a>
+        <span class="langue masque-mobile" role="group" aria-label="Langue"><button aria-current="true" lang="fr">FR</button><span aria-hidden="true">/</span><button lang="en" data-note="Version anglaise : à venir">EN</button></span>
+        <button class="ouvrir-recherche" type="button" aria-label="Rechercher sur le site" aria-controls="recherche">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        </button>
+        <a class="masque-mobile" href="compte.html" aria-label="Mon compte">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        </a>
+        <a class="panier" href="panier.html" data-panier aria-label="Panier, 0 article">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="panier__compte">0</span>
+        </a>
+      </div>
+    </header>
+  </div>
+
+  <div class="menu-mobile" id="menu-mobile" aria-hidden="true">
+    <ol>
+      <li><a href="maison.html">La Maison</a></li>
+      <li><a href="creations.html">Nos créations</a></li>
+      <li><a href="boutique.html" aria-current="page">Boutique</a></li>
+      <li><a href="journal.html">Journal</a></li>
+      <li><a href="professionnels.html">Espace pro</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ol>
+    <div class="menu-mobile__pied">
+      <a href="compte.html">Mon compte</a>
+      <span><span style="color:var(--or)">FR</span> · EN</span>
+    </div>
+  </div>
+
+  <div class="recherche" id="recherche" role="dialog" aria-modal="true" aria-labelledby="titre-recherche" hidden>
+    <div class="recherche__boite">
+      <h2 class="sr-only" id="titre-recherche">Recherche du site</h2>
+      <div class="recherche__champ">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <label class="sr-only" for="q">Rechercher</label>
+        <input id="q" type="search" placeholder="Rechercher un parfum, un récit, une page…" autocomplete="off">
+        <button class="fermer-recherche" type="button" aria-label="Fermer la recherche">Fermer</button>
+      </div>
+      <p class="recherche__titre">Suggestions</p>
+      <ul class="recherche__resultats">
+        <li><a href="gowe.html"><span>Création</span>GOWE — Une mémoire que l'on porte</a></li>
+        <li><a href="creations.html"><span>Créations</span>Nos créations</a></li>
+        <li><a href="boutique.html"><span>Boutique</span>Boutique : parfums, coffrets, échantillons</a></li>
+        <li><a href="suivi.html"><span>Service client</span>Suivre une commande</a></li>
+        <li><a href="maison.html"><span>Maison</span>Composer avec la mémoire</a></li>
+        <li><a href="journal.html"><span>Journal</span>Récits de la Maison</a></li>
+        <li><a href="professionnels.html"><span>Professionnels</span>Espace professionnel</a></li>
+        <li><a href="contact.html"><span>Service client</span>Écrire à la Maison</a></li>
+        <li><a href="compte.html"><span>Compte</span>Mon compte et mes commandes</a></li>
+      </ul>
+      <p class="recherche__vide" hidden>Aucun résultat. Essayez « GOWE », « Maison » ou « Journal ».</p>
+    </div>
+  </div>
+
+  <main id="contenu">
+
+    <section class="page-entete" aria-labelledby="titre-page">
+      <nav class="ariane revele" aria-label="Fil d'Ariane"><ol><li><a href="index.html">Accueil</a></li><li aria-current="page">Boutique</li></ol></nav>
+      <div class="boutique__tete">
+        <div>
+          <h1 class="titre revele" id="titre-page">Boutique</h1>
+          <p class="chapo revele" data-delai="1"><span data-nb-produits>5</span> références · prix TTC</p>
+        </div>
+        <div class="boutique__outils revele">
+          <div class="filtres" role="group" aria-label="Filtrer par catégorie" data-filtres>
+            <button type="button" aria-pressed="true" data-filtre="tous">Tout</button>
+            <button type="button" aria-pressed="false" data-filtre="parfums">Parfums</button>
+            <button type="button" aria-pressed="false" data-filtre="coffrets">Coffrets</button>
+            <button type="button" aria-pressed="false" data-filtre="echantillons">Échantillons</button>
+          </div>
+          <div class="groupe groupe--tri">
+            <label class="sr-only" for="tri">Trier</label>
+            <select id="tri" data-tri>
+              <option value="pertinence">Trier : pertinence</option>
+              <option value="nom">Trier : nom (A → Z)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapitre sans-haut" aria-label="Produits">
+      <ul class="produits" data-liste-produits data-note="Prototype : GOWE 100 ml (210 €), GOWE 50 ml (145 €), Coffret Découverte 3 × 10 ml (68 €), Recharge 100 ml (165 €, rupture), Échantillon 2 ml (6 €). Contenances et prix à confirmer.">
+        <li class="produit-carte revele" data-rubrique="parfums" data-ordre="1" data-nom="GOWE 1">
+          <a class="produit-carte__media" href="gowe.html" tabindex="-1" aria-hidden="true"><img src="assets/img/JARAAF_photo_2_flacon_coffret.png" alt="" loading="lazy" style="object-position:62% 50%"></a>
+          <h2><a href="gowe.html">GOWE</a></h2>
+          <p class="produit-carte__detail a-confirmer">Format principal · contenance à confirmer</p>
+          <p class="produit-carte__prix"><span class="a-confirmer">Prix à confirmer</span><small>TTC</small></p>
+          <button class="btn btn--plein" type="button" data-ajout-panier="gowe-1">Ajouter au panier</button>
+        </li>
+        <li class="produit-carte revele" data-delai="1" data-rubrique="parfums" data-ordre="2" data-nom="GOWE 2">
+          <a class="produit-carte__media" href="gowe.html" tabindex="-1" aria-hidden="true"><img src="assets/img/JARAAF_photo_1_banniere_accueil.png" alt="" loading="lazy" style="object-position:100% 50%"></a>
+          <h2><a href="gowe.html">GOWE</a></h2>
+          <p class="produit-carte__detail a-confirmer">Second format · contenance à confirmer</p>
+          <p class="produit-carte__prix"><span class="a-confirmer">Prix à confirmer</span><small>TTC</small></p>
+          <button class="btn btn--plein" type="button" data-ajout-panier="gowe-2">Ajouter au panier</button>
+        </li>
+        <li class="produit-carte revele" data-delai="2" data-rubrique="coffrets" data-ordre="3" data-nom="Coffret">
+          <a class="produit-carte__media" href="gowe.html" tabindex="-1" aria-hidden="true"><img src="assets/img/JARAAF_photo_2_flacon_coffret.png" alt="" loading="lazy" style="object-position:30% 50%"></a>
+          <h2><a href="gowe.html">Coffret</a></h2>
+          <p class="produit-carte__detail a-confirmer">Composition à confirmer</p>
+          <p class="produit-carte__prix"><span class="a-confirmer">Prix à confirmer</span><small>TTC</small></p>
+          <button class="btn btn--plein" type="button" data-ajout-panier="coffret">Ajouter au panier</button>
+        </li>
+        <li class="produit-carte revele" data-rubrique="parfums" data-ordre="4" data-nom="GOWE Recharge">
+          <a class="produit-carte__media" href="gowe.html" tabindex="-1" aria-hidden="true"><img src="assets/img/JARAAF_photo_4_visuel_editorial.png" alt="" loading="lazy"></a>
+          <h2><a href="gowe.html">GOWE — Recharge</a></h2>
+          <p class="produit-carte__detail a-confirmer">Format à confirmer</p>
+          <p class="produit-carte__prix"><span class="a-confirmer">Prix à confirmer</span><small>TTC</small></p>
+          <span class="pastille pastille--rupture">Indisponible</span>
+          <button class="btn" type="button" data-prevenir>Me prévenir</button>
+        </li>
+        <li class="produit-carte revele" data-delai="1" data-rubrique="echantillons" data-ordre="5" data-nom="Échantillon GOWE">
+          <a class="produit-carte__media" href="gowe.html" tabindex="-1" aria-hidden="true"><img src="assets/img/JARAAF_photo_3_univers_olfactif.png" alt="" loading="lazy" style="object-position:68% 50%"></a>
+          <h2><a href="gowe.html">Échantillon GOWE</a></h2>
+          <p class="produit-carte__detail a-confirmer">Format à confirmer</p>
+          <p class="produit-carte__prix"><span class="a-confirmer">Prix à confirmer</span><small>TTC</small></p>
+          <button class="btn btn--plein" type="button" data-ajout-panier="echantillon">Ajouter au panier</button>
+        </li>
+        <li class="conseil revele" data-delai="2" data-rubrique="tous" data-ordre="99" data-nom="zzz">
+          <p class="surtitre">Conseil</p>
+          <h2>Trouver son format</h2>
+          <p data-note="Prototype : « Le Coffret Découverte permet de porter GOWE une semaine avant de choisir le flacon. » (contenu du coffret non confirmé).">Une question sur les formats ou un cadeau ? La Maison vous conseille.</p>
+          <a class="lien-simple" href="contact.html">Écrire à la Maison <span class="fleche"></span></a>
+        </li>
+      </ul>
+      <p class="journal__vide" hidden data-vide>Aucune référence dans cette catégorie pour le moment.</p>
+      <p class="mention-fictive" style="margin-top:2rem">Catalogue de démonstration : références, contenances, prix et stocks seront gérés depuis le back-office.</p>
+    </section>
+
+    <section class="engagements-bande" aria-label="Nos engagements">
+      <ul class="engagements">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7z"/><circle cx="6" cy="17.5" r="1.6"/><circle cx="16.5" cy="17.5" r="1.6"/></svg>
+          <div><h3>Livraison</h3><p class="a-confirmer" data-note="Prototype : offerte en France dès 150 €, en Europe dès 250 €">Zones et tarifs à confirmer</p></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11Z"/></svg>
+          <div><h3>Échantillon GOWE</h3><p class="a-confirmer" data-note="Prototype : offert avec chaque commande">Offre à confirmer</p></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
+          <div><h3>Écrin signature</h3><p>Le coffret noir JARAAF, gravé de motifs géométriques.</p></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <div><h3>Paiement sécurisé</h3><p>Carte bancaire. <span class="a-confirmer" data-note="Prototype : PayPal, Apple Pay">Autres moyens à confirmer.</span></p></div></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="pied__haut">
+      <div class="pied__marque">
+        <img src="assets/img/logo-or.png" alt="JARAAF" width="878" height="1191" loading="lazy">
+        <p>Les parfums de la mémoire</p>
+      </div>
+      <div class="pied__colonnes">
+        <nav aria-labelledby="p-maison"><h2 id="p-maison">Maison</h2>
+          <ul><li><a href="maison.html">La Maison</a></li><li><a href="creations.html">Nos créations</a></li><li><a href="journal.html">Journal</a></li></ul></nav>
+        <nav aria-labelledby="p-service"><h2 id="p-service">Service client</h2>
+          <ul><li><a href="contact.html">Contact</a></li><li><a href="suivi.html">Suivre une commande</a></li><li><a href="#">Livraisons et retours</a></li><li><a href="#">Questions fréquentes</a></li></ul></nav>
+        <nav aria-labelledby="p-pro"><h2 id="p-pro">Professionnels</h2>
+          <ul><li><a href="professionnels.html">Espace professionnel</a></li><li><a href="contact.html">Presse</a></li><li><a href="#" class="a-confirmer" data-note="Points de vente à fournir">Points de vente</a></li></ul></nav>
+        <div class="pied__lettre">
+          <h2>La lettre de la Maison</h2>
+          <p>Récits, lancements et invitations.</p>
+          <form class="form-lettre form-lettre--pied" novalidate>
+            <div class="champ">
+              <label class="sr-only" for="courriel-pied">Adresse e-mail</label>
+              <input id="courriel-pied" name="courriel" type="email" autocomplete="email" placeholder="adresse@email.com" required>
+              <button type="submit" aria-label="S'inscrire à la lettre"><span class="fleche"></span></button>
+            </div>
+            <p class="pied__mention">En vous inscrivant, vous acceptez notre politique de confidentialité.</p>
+            <p class="message-form" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="pied__bas">
+      <span>© 2026 JARAAF · <a href="#">Mentions légales</a> · <a href="#">CGV</a> · <a href="#">Confidentialité</a> · <a href="#">Cookies</a></span>
+      <span class="a-confirmer" data-note="Prototype : Carte · PayPal · Apple Pay — Wave et Orange Money (bientôt)">Carte bancaire · autres moyens de paiement à confirmer</span>
+      <span class="selecteur" data-note="Architecture multidevise : autres devises activables depuis le back-office">France · EUR € · Français</span>
+    </div>
+  </footer>
+
+  <aside class="cookies" id="cookies" aria-labelledby="titre-cookies" role="dialog" aria-modal="false">
+    <h2 id="titre-cookies">Votre confidentialité</h2>
+    <p>Nous utilisons des cookies nécessaires au fonctionnement du site et, avec votre accord, des cookies de mesure d'audience. Vous pouvez modifier votre choix à tout moment.</p>
+    <div class="cookies__actions">
+      <button class="refuser" type="button">Tout refuser</button>
+      <button class="accepter" type="button">Tout accepter</button>
+      <button class="preferences" type="button">Personnaliser</button>
+    </div>
+  </aside>
+
+  <dialog class="ajout" id="ajout" aria-labelledby="titre-ajout">
+    <div class="ajout__tete">
+      <h2 id="titre-ajout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ajouté à votre panier</h2>
+      <button class="ajout__fermer" type="button" data-fermer aria-label="Fermer">×</button>
+    </div>
+    <div class="ajout__article">
+      <img src="" alt="" width="72" height="88">
+      <div><p class="ajout__nom"></p><p class="ajout__detail"></p><p class="ajout__prix"></p></div>
+    </div>
+    <p class="ajout__total"><span>Sous-total (<span data-ajout-nb>0</span> article<span data-ajout-pl>s</span>)</span><b data-ajout-total></b></p>
+    <a class="btn btn--plein ajout__voir" href="panier.html">Voir le panier</a>
+    <button class="lien-simple ajout__continuer" type="button" data-fermer>Continuer mes achats <span class="fleche"></span></button>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <button class="bascule-notes" type="button" aria-pressed="false">Annotations</button>
+  <script src="assets/js/maquette.js" defer></script>
+</body>
+</html>

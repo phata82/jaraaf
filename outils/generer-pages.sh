@@ -10,7 +10,7 @@
 #   Métadonnées attendues en tête de fichier :
 #     <!-- titre: Titre de l'onglet -->
 #     <!-- description: Méta-description SEO -->
-#     <!-- actif: maison|creations|journal|pro|contact|compte|accueil -->
+#     <!-- actif: maison|boutique|creations|journal|pro|contact|compte|accueil -->
 #
 # Usage : bash outils/generer-pages.sh     (depuis la racine du dépôt)
 # ---------------------------------------------------------------------------
@@ -50,6 +50,7 @@ cat <<EOF
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/maquette.css">
   <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/boutique.css">
 </head>
 <body data-page="${nom}">
   <!-- Fichier généré par outils/generer-pages.sh à partir de src/pages/${nom}.html : modifier la source, pas ce fichier. -->
@@ -73,7 +74,7 @@ cat <<EOF
         <nav class="entete__nav" aria-label="Navigation principale">
           <a href="maison.html"$(cur maison)>La Maison</a>
           <a href="creations.html"$(cur creations)>Nos créations</a>
-          <a href="creations.html#formats" data-note="Boutique complète (catalogue, filtres, panier) : Phase 3">Boutique</a>
+          <a href="boutique.html"$(cur boutique)>Boutique</a>
           <a href="journal.html"$(cur journal)>Journal</a>
         </nav>
       </div>
@@ -88,7 +89,7 @@ cat <<EOF
         <a class="masque-mobile" href="compte.html" aria-label="Mon compte"$(cur compte)>
           <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
         </a>
-        <a class="panier" href="#" data-panier aria-label="Panier, 0 article">
+        <a class="panier" href="panier.html" data-panier aria-label="Panier, 0 article"$(cur panier)>
           <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
           <span class="panier__compte">0</span>
         </a>
@@ -100,7 +101,7 @@ cat <<EOF
     <ol>
       <li><a href="maison.html"$(cur maison)>La Maison</a></li>
       <li><a href="creations.html"$(cur creations)>Nos créations</a></li>
-      <li><a href="creations.html#formats">Boutique</a></li>
+      <li><a href="boutique.html"$(cur boutique)>Boutique</a></li>
       <li><a href="journal.html"$(cur journal)>Journal</a></li>
       <li><a href="professionnels.html"$(cur pro)>Espace pro</a></li>
       <li><a href="contact.html"$(cur contact)>Contact</a></li>
@@ -124,6 +125,8 @@ cat <<EOF
       <ul class="recherche__resultats">
         <li><a href="gowe.html"><span>Création</span>GOWE — Une mémoire que l'on porte</a></li>
         <li><a href="creations.html"><span>Créations</span>Nos créations</a></li>
+        <li><a href="boutique.html"><span>Boutique</span>Boutique : parfums, coffrets, échantillons</a></li>
+        <li><a href="suivi.html"><span>Service client</span>Suivre une commande</a></li>
         <li><a href="maison.html"><span>Maison</span>Composer avec la mémoire</a></li>
         <li><a href="journal.html"><span>Journal</span>Récits de la Maison</a></li>
         <li><a href="professionnels.html"><span>Professionnels</span>Espace professionnel</a></li>
@@ -151,7 +154,7 @@ cat <<'EOF'
         <nav aria-labelledby="p-maison"><h2 id="p-maison">Maison</h2>
           <ul><li><a href="maison.html">La Maison</a></li><li><a href="creations.html">Nos créations</a></li><li><a href="journal.html">Journal</a></li></ul></nav>
         <nav aria-labelledby="p-service"><h2 id="p-service">Service client</h2>
-          <ul><li><a href="contact.html">Contact</a></li><li><a href="compte.html">Suivre une commande</a></li><li><a href="#">Livraisons et retours</a></li><li><a href="#">Questions fréquentes</a></li></ul></nav>
+          <ul><li><a href="contact.html">Contact</a></li><li><a href="suivi.html">Suivre une commande</a></li><li><a href="#">Livraisons et retours</a></li><li><a href="#">Questions fréquentes</a></li></ul></nav>
         <nav aria-labelledby="p-pro"><h2 id="p-pro">Professionnels</h2>
           <ul><li><a href="professionnels.html">Espace professionnel</a></li><li><a href="contact.html">Presse</a></li><li><a href="#" class="a-confirmer" data-note="Points de vente à fournir">Points de vente</a></li></ul></nav>
         <div class="pied__lettre">
@@ -185,6 +188,20 @@ cat <<'EOF'
       <button class="preferences" type="button">Personnaliser</button>
     </div>
   </aside>
+
+  <dialog class="ajout" id="ajout" aria-labelledby="titre-ajout">
+    <div class="ajout__tete">
+      <h2 id="titre-ajout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ajouté à votre panier</h2>
+      <button class="ajout__fermer" type="button" data-fermer aria-label="Fermer">×</button>
+    </div>
+    <div class="ajout__article">
+      <img src="" alt="" width="72" height="88">
+      <div><p class="ajout__nom"></p><p class="ajout__detail"></p><p class="ajout__prix"></p></div>
+    </div>
+    <p class="ajout__total"><span>Sous-total (<span data-ajout-nb>0</span> article<span data-ajout-pl>s</span>)</span><b data-ajout-total></b></p>
+    <a class="btn btn--plein ajout__voir" href="panier.html">Voir le panier</a>
+    <button class="lien-simple ajout__continuer" type="button" data-fermer>Continuer mes achats <span class="fleche"></span></button>
+  </dialog>
 
   <div class="toast" role="status" aria-live="polite"></div>
   <button class="bascule-notes" type="button" aria-pressed="false">Annotations</button>

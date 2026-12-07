@@ -1,0 +1,49 @@
+<!-- titre: Votre panier — JARAAF -->
+<!-- description: Votre panier JARAAF. -->
+<!-- actif: panier -->
+
+    <section class="tunnel" aria-labelledby="titre-page">
+      <ol class="etapes-commande" aria-label="Étapes de la commande">
+        <li aria-current="step"><span>1</span>Panier</li>
+        <li><span>2</span>Informations</li>
+        <li><span>3</span>Livraison</li>
+        <li><span>4</span>Paiement</li>
+      </ol>
+      <h1 class="titre" id="titre-page">Votre <em>panier</em></h1>
+
+      <div class="panier-vide" hidden data-panier-vide>
+        <p>Votre panier est vide.</p>
+        <a class="btn btn--or" href="boutique.html">Découvrir la boutique</a>
+      </div>
+
+      <div class="tunnel__grille" data-panier-plein>
+        <div>
+          <table class="lignes-panier">
+            <thead><tr><th scope="col">Article</th><th scope="col">Quantité</th><th scope="col">Total</th></tr></thead>
+            <tbody data-lignes></tbody>
+          </table>
+
+          <form class="code-avantage" data-code novalidate>
+            <div class="groupe">
+              <label for="code">Code avantage</label>
+              <div class="code-avantage__ligne">
+                <input id="code" name="code" autocomplete="off" placeholder="Saisissez votre code">
+                <button class="btn" type="submit">Appliquer</button>
+              </div>
+              <span class="erreur" aria-live="polite"></span>
+            </div>
+          </form>
+          <p class="encart" data-note="Prototype : « Livraison offerte : votre commande dépasse 150 €. Un écrin signature est inclus. » Seuil à confirmer.">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+            <span>Conditions de livraison offerte à confirmer par la Maison.</span>
+          </p>
+        </div>
+
+        <aside class="tunnel__cote">
+          <div class="recap" data-recap aria-label="Récapitulatif"></div>
+          <a class="btn btn--plein btn--large" href="commande.html">Passer commande</a>
+          <a class="lien-simple" href="boutique.html">Continuer mes achats <span class="fleche"></span></a>
+          <p class="tunnel__secu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Paiement sécurisé · données chiffrées</p>
+        </aside>
+      </div>
+    </section>

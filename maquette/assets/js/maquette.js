@@ -66,9 +66,213 @@
     minuterie = setTimeout(() => toast.classList.remove('est-visible'), 3800);
   };
 
-  // Ajouter au panier : pas de vente tant que prix et stock ne sont pas validés
-  document.querySelectorAll('[data-ajout-panier]').forEach((b) => b.addEventListener('click', () =>
-    notifier('Maquette : le panier sera actif en Phase 3, une fois le prix et la contenance de GOWE confirmés.')));
+  // ===== Panier de démonstration (stocké dans le navigateur, aucun envoi) =====
+  // Prix et contenances non confirmés : prix = null tant que la Maison ne les a pas validés.
+  // Le jour venu, renseigner prix (en euros TTC) suffit : totaux et TVA se calculent seuls.
+  const IMG = 'assets/img/';
+  const CATALOGUE = {
+    'gowe-1':      { nom: 'GOWE', detail: 'Format principal · contenance à confirmer', prix: null, img: IMG + 'JARAAF_photo_2_flacon_coffret.png', pos: '62% 50%' },
+    'gowe-2':      { nom: 'GOWE', detail: 'Second format · contenance à confirmer', prix: null, img: IMG + 'JARAAF_photo_1_banniere_accueil.png', pos: '100% 50%' },
+    'coffret':     { nom: 'Coffret', detail: 'Composition à confirmer', prix: null, img: IMG + 'JARAAF_photo_2_flacon_coffret.png', pos: '30% 50%' },
+    'echantillon': { nom: 'Échantillon GOWE', detail: 'Format à confirmer', prix: null, img: IMG + 'JARAAF_photo_3_univers_olfactif.png', pos: '68% 50%' },
+  };
+  const CLE = 'jaraaf-panier';
+  const lirePanier = () => {
+    try { return (JSON.parse(localStorage.getItem(CLE)) || []).filter((l) => CATALOGUE[l.id] && l.qte > 0); }
+    catch (e) { return []; }
+  };
+  const ecrirePanier = (p) => { localStorage.setItem(CLE, JSON.stringify(p)); majCompteur(); };
+  const nbArticles = (p) => p.reduce((s, l) => s + l.qte, 0);
+  const euros = (n) => n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
+  const prixOuAttente = (n) => (n == null ? '<span class="a-confirmer">À confirmer</span>' : euros(n));
+  const sousTotal = (p) => (p.some((l) => CATALOGUE[l.id].prix == null) ? null : p.reduce((s, l) => s + CATALOGUE[l.id].prix * l.qte, 0));
+  const echapper = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  const majCompteur = () => {
+    const n = nbArticles(lirePanier());
+    document.querySelectorAll('[data-panier]').forEach((a) => {
+      a.setAttribute('aria-label', `Panier, ${n} article${n > 1 ? 's' : ''}`);
+      const c = a.querySelector('.panier__compte'); if (c) c.textContent = n;
+    });
+  };
+  majCompteur();
+
+  const ajouter = (id, qte) => {
+    const p = lirePanier();
+    const l = p.find((x) => x.id === id);
+    if (l) l.qte = Math.min(10, l.qte + qte); else p.push({ id, qte });
+    ecrirePanier(p);
+    return p;
+  };
+
+  // Fenêtre « Ajouté à votre panier »
+  const dialogue = document.getElementById('ajout');
+  const ouvrirAjout = (id, qte, p) => {
+    const prod = CATALOGUE[id];
+    if (!dialogue || typeof dialogue.showModal !== 'function') { notifier(`${prod.nom} ajouté au panier.`); return; }
+    const img = dialogue.querySelector('.ajout__article img');
+    img.src = prod.img; img.style.objectPosition = prod.pos;
+    dialogue.querySelector('.ajout__nom').textContent = prod.nom;
+    dialogue.querySelector('.ajout__detail').textContent = `${prod.detail} · × ${qte}`;
+    dialogue.querySelector('.ajout__prix').innerHTML = prixOuAttente(prod.prix == null ? null : prod.prix * qte);
+    const n = nbArticles(p);
+    dialogue.querySelector('[data-ajout-nb]').textContent = n;
+    dialogue.querySelector('[data-ajout-pl]').textContent = n > 1 ? 's' : '';
+    dialogue.querySelector('[data-ajout-total]').innerHTML = prixOuAttente(sousTotal(p));
+    dialogue.showModal();
+  };
+  if (dialogue) {
+    dialogue.addEventListener('click', (e) => { if (e.target === dialogue || e.target.closest('[data-fermer]')) dialogue.close(); });
+  }
+
+  document.querySelectorAll('[data-ajout-panier]').forEach((b) => b.addEventListener('click', () => {
+    let id = b.dataset.ajoutPanier;
+    if (b.hasAttribute('data-format')) { const r = document.querySelector('input[name="format"]:checked'); id = r ? r.value : 'gowe-1'; }
+    if (!CATALOGUE[id]) id = 'gowe-1';
+    const q = document.querySelector('[data-quantite] input');
+    const qte = b.hasAttribute('data-format') && q ? Math.max(1, +q.value || 1) : 1;
+    ouvrirAjout(id, qte, ajouter(id, qte));
+  }));
+
+  document.querySelectorAll('[data-prevenir]').forEach((b) => b.addEventListener('click', () =>
+    notifier('Maquette : l\'alerte de retour en stock sera active avec la boutique en ligne.')));
+
+  // Tri de la boutique
+  document.querySelectorAll('[data-tri]').forEach((s) => s.addEventListener('change', () => {
+    const liste = document.querySelector('[data-liste-produits]');
+    const items = [...liste.children];
+    items.sort((a, b) => (s.value === 'nom'
+      ? a.dataset.nom.localeCompare(b.dataset.nom, 'fr')
+      : +a.dataset.ordre - +b.dataset.ordre));
+    items.forEach((li) => liste.appendChild(li));
+  }));
+
+  // Récapitulatif (panier et tunnel de commande)
+  const rendreRecap = (p, livraison) => {
+    const st = sousTotal(p);
+    const tva = st == null ? null : st - st / 1.2;
+    return `<h2>Récapitulatif</h2>
+      <ul class="recap__articles">${p.map((l) => { const pr = CATALOGUE[l.id]; return `
+        <li><img src="${pr.img}" alt="" style="object-position:${pr.pos}"><div><b>${echapper(pr.nom)}</b><small>${echapper(pr.detail)} · × ${l.qte}</small></div><span>${prixOuAttente(pr.prix == null ? null : pr.prix * l.qte)}</span></li>`; }).join('')}
+      </ul>
+      <dl class="recap__lignes">
+        <div><dt>Sous-total</dt><dd>${prixOuAttente(st)}</dd></div>
+        <div><dt>Livraison</dt><dd>${livraison || 'Calculée à l\'étape livraison'}</dd></div>
+        <div class="recap__total"><dt>Total TTC</dt><dd>${prixOuAttente(st)}</dd></div>
+      </dl>
+      <p class="recap__tva">${tva == null ? 'TVA incluse : montant à confirmer' : 'Dont TVA 20 % : ' + euros(tva)}</p>`;
+  };
+  const majRecaps = (livraison) => {
+    const p = lirePanier();
+    document.querySelectorAll('[data-recap]').forEach((r) => { r.innerHTML = rendreRecap(p, livraison); });
+    const vide = p.length === 0;
+    document.querySelectorAll('[data-panier-vide]').forEach((e) => { e.hidden = !vide; });
+    document.querySelectorAll('[data-panier-plein]').forEach((e) => { e.hidden = vide; });
+  };
+
+  // Page panier
+  const lignes = document.querySelector('[data-lignes]');
+  const rendrePanier = () => {
+    if (!lignes) return;
+    const p = lirePanier();
+    lignes.innerHTML = p.map((l) => { const pr = CATALOGUE[l.id]; return `
+      <tr data-id="${l.id}">
+        <td><div class="ligne-article"><img src="${pr.img}" alt="" style="object-position:${pr.pos}"><div><b>${echapper(pr.nom)}</b><small class="a-confirmer">${echapper(pr.detail)}</small><button type="button" class="lien-souligne" data-retirer>Retirer</button></div></div></td>
+        <td><div class="quantite"><button type="button" data-q="-1" aria-label="Diminuer la quantité de ${echapper(pr.nom)}">−</button><input type="number" min="1" max="10" value="${l.qte}" aria-label="Quantité de ${echapper(pr.nom)}" inputmode="numeric"><button type="button" data-q="1" aria-label="Augmenter la quantité de ${echapper(pr.nom)}">+</button></div></td>
+        <td class="ligne-total">${prixOuAttente(pr.prix == null ? null : pr.prix * l.qte)}</td>
+      </tr>`; }).join('');
+    majRecaps();
+  };
+  if (lignes) {
+    const changer = (id, f) => { const p = lirePanier().map((l) => (l.id === id ? { id, qte: f(l.qte) } : l)).filter((l) => l.qte > 0); ecrirePanier(p); rendrePanier(); };
+    lignes.addEventListener('click', (e) => {
+      const tr = e.target.closest('tr'); if (!tr) return;
+      const b = e.target.closest('[data-q]');
+      if (b) { changer(tr.dataset.id, (q) => Math.min(10, Math.max(1, q + +b.dataset.q))); lignes.querySelector(`tr[data-id="${tr.dataset.id}"] [data-q="${b.dataset.q}"]`)?.focus(); }
+      if (e.target.closest('[data-retirer]')) { changer(tr.dataset.id, () => 0); notifier('Article retiré du panier.'); }
+    });
+    lignes.addEventListener('change', (e) => {
+      const tr = e.target.closest('tr'); if (!tr || e.target.type !== 'number') return;
+      changer(tr.dataset.id, () => Math.min(10, Math.max(1, Math.round(+e.target.value) || 1)));
+    });
+    rendrePanier();
+  } else {
+    majRecaps();
+  }
+
+  // Code avantage : aucun code n'existe encore
+  document.querySelectorAll('[data-code]').forEach((f) => f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const champ = f.querySelector('input'); const err = f.querySelector('.erreur');
+    err.textContent = champ.value.trim()
+      ? 'Ce code n\'est pas reconnu. Les codes avantage seront créés depuis le back-office.'
+      : 'Saisissez un code.';
+    champ.setAttribute('aria-invalid', 'true');
+  }));
+
+  // Tunnel de commande : informations → livraison → paiement → confirmation (aperçu)
+  const tunnel = document.querySelector('[data-tunnel]');
+  if (tunnel) {
+    const etapes = [...tunnel.querySelectorAll('form[data-etape]')];
+    const titre = tunnel.querySelector('[data-titre-etape]');
+    const pas = [...tunnel.querySelectorAll('[data-pas]')];
+    const ordre = ['infos', 'livraison', 'paiement'];
+    const choix = (n) => tunnel.querySelector(`input[name="${n}"]:checked`);
+    const montrer = (nom) => {
+      etapes.forEach((f) => { f.hidden = f.dataset.etape !== nom; });
+      const i = ordre.indexOf(nom);
+      pas.forEach((li, j) => {
+        li.classList.toggle('fait', j < i);
+        if (j === i) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      });
+      const f = etapes.find((x) => x.dataset.etape === nom);
+      titre.innerHTML = f.dataset.titre;
+      majRecaps(i >= 2 ? `${choix('mode').dataset.libelle} · tarif à confirmer` : null);
+      window.scrollTo({ top: 0, behavior: reduit ? 'auto' : 'smooth' });
+      titre.focus({ preventScroll: true });
+    };
+    const valider = (form) => {
+      let premier = null;
+      form.querySelectorAll('.groupe').forEach((g) => {
+        const c = g.querySelector('input, select, textarea'); const err = g.querySelector('.erreur');
+        let t = '';
+        if (c.required && !c.value.trim()) t = 'Ce champ est obligatoire.';
+        else if (c.type === 'email' && !c.checkValidity()) t = 'Adresse e-mail invalide.';
+        c.setAttribute('aria-invalid', String(!!t)); if (err) err.textContent = t;
+        if (t && !premier) premier = c;
+      });
+      if (premier) premier.focus();
+      return !premier;
+    };
+    etapes.forEach((form) => form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nom = form.dataset.etape;
+      if (nom === 'infos' && valider(form)) montrer('livraison');
+      else if (nom === 'livraison') montrer('paiement');
+      else if (nom === 'paiement') {
+        const cgv = form.querySelector('[name="cgv"]'); const msg = form.querySelector('.message-form');
+        if (!cgv.checked) { msg.textContent = 'Merci d\'accepter les conditions générales de vente.'; cgv.focus(); return; }
+        const val = (n) => tunnel.querySelector(`[name="${n}"]`).value.trim();
+        const p = lirePanier();
+        const conf = tunnel.querySelector('[data-etape="confirmation"]');
+        conf.querySelector('[data-conf-prenom]').textContent = val('prenom') ? ', ' + val('prenom') : '';
+        conf.querySelector('[data-conf-mode]').textContent = choix('mode').dataset.libelle;
+        conf.querySelector('[data-conf-adresse]').textContent = [val('adresse'), `${val('cp')} ${val('ville')}`.trim(), val('pays')].filter(Boolean).join(', ');
+        conf.querySelector('[data-conf-paiement]').textContent = `${choix('paiement').dataset.libelle} (aperçu)`;
+        const n = nbArticles(p);
+        conf.querySelector('[data-conf-nb]').textContent = `${n} article${n > 1 ? 's' : ''}`;
+        conf.querySelector('[data-conf-liste]').textContent = p.map((l) => `${CATALOGUE[l.id].nom} × ${l.qte}`).join(', ');
+        tunnel.querySelector('[data-panier-plein]').hidden = true;
+        tunnel.querySelector('.etapes-commande').hidden = true;
+        titre.hidden = true;
+        conf.hidden = false;
+        window.scrollTo({ top: 0 });
+        conf.focus({ preventScroll: true });
+      }
+    }));
+    tunnel.querySelectorAll('[data-retour]').forEach((b) => b.addEventListener('click', () => montrer(b.dataset.retour)));
+    if (lirePanier().length) montrer('infos');
+  }
 
   // Apparitions au défilement
   const elements = document.querySelectorAll('.revele, .arche');
@@ -106,12 +310,6 @@
     msg.textContent = 'Maquette : aucune donnée n\'est envoyée. L\'inscription sera reliée au service d\'e-mailing en Phase 2.';
   }));
 
-  // Icône panier de l'en-tête
-  document.querySelectorAll('[data-panier]').forEach((b) => b.addEventListener('click', (e) => {
-    e.preventDefault();
-    notifier('Maquette : votre panier est vide. La boutique ouvrira en Phase 3.');
-  }));
-
   // Fiche produit : galerie
   document.querySelectorAll('[data-galerie]').forEach((g) => {
     const img = g.querySelector('.galerie__principale img');
@@ -144,7 +342,7 @@
 
   // Journal : filtres par rubrique
   document.querySelectorAll('[data-filtres]').forEach((groupe) => {
-    const section = groupe.closest('section');
+    const section = groupe.closest('main') || document;
     const cartes = [...section.querySelectorAll('[data-rubrique]')];
     const vide = section.querySelector('[data-vide]');
     groupe.addEventListener('click', (e) => {

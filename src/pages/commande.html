@@ -1,0 +1,114 @@
+<!-- titre: Commande — JARAAF -->
+<!-- description: Finaliser votre commande JARAAF : informations, livraison, paiement. -->
+<!-- actif: panier -->
+
+    <section class="tunnel" aria-labelledby="titre-page" data-tunnel>
+      <ol class="etapes-commande" aria-label="Étapes de la commande">
+        <li class="fait"><a href="panier.html"><span>1</span>Panier</a></li>
+        <li data-pas="infos"><span>2</span>Informations</li>
+        <li data-pas="livraison"><span>3</span>Livraison</li>
+        <li data-pas="paiement"><span>4</span>Paiement</li>
+      </ol>
+      <h1 class="titre" id="titre-page" tabindex="-1" data-titre-etape>Vos <em>informations</em></h1>
+
+      <div class="panier-vide" hidden data-panier-vide>
+        <p>Votre panier est vide : ajoutez un article pour passer commande.</p>
+        <a class="btn btn--or" href="boutique.html">Découvrir la boutique</a>
+      </div>
+
+      <div class="tunnel__grille" data-panier-plein>
+        <div>
+          <!-- Étape 2 : informations -->
+          <form class="etape" data-etape="infos" data-titre="Vos <em>informations</em>" novalidate>
+            <div class="panneau">
+              <div class="panneau__tete"><h2>Contact</h2><a class="lien-souligne" href="compte.html">Déjà client ? Se connecter</a></div>
+              <div class="formulaire">
+                <div class="groupe plein"><label for="co-email">E-mail *</label><input id="co-email" name="email" type="email" autocomplete="email" required><span class="erreur" aria-live="polite"></span></div>
+                <label class="consentement plein"><input type="checkbox" name="lettre"><span>Recevoir la lettre de la Maison</span></label>
+              </div>
+            </div>
+            <div class="panneau">
+              <h2>Adresse de livraison</h2>
+              <div class="formulaire formulaire--3">
+                <div class="groupe demi"><label for="co-prenom">Prénom *</label><input id="co-prenom" name="prenom" autocomplete="given-name" required><span class="erreur" aria-live="polite"></span></div>
+                <div class="groupe demi"><label for="co-nom">Nom *</label><input id="co-nom" name="nom" autocomplete="family-name" required><span class="erreur" aria-live="polite"></span></div>
+                <div class="groupe plein"><label for="co-adresse">Adresse *</label><input id="co-adresse" name="adresse" autocomplete="street-address" required><span class="erreur" aria-live="polite"></span></div>
+                <div class="groupe"><label for="co-cp">Code postal *</label><input id="co-cp" name="cp" autocomplete="postal-code" required><span class="erreur" aria-live="polite"></span></div>
+                <div class="groupe"><label for="co-ville">Ville *</label><input id="co-ville" name="ville" autocomplete="address-level2" required><span class="erreur" aria-live="polite"></span></div>
+                <div class="groupe"><label for="co-pays">Pays *</label>
+                  <select id="co-pays" name="pays" autocomplete="country-name" required data-note="Pays de livraison ouverts : à confirmer (zones paramétrables dans le back-office).">
+                    <option value="">Choisir…</option><option>France</option><option>Belgique</option><option>Suisse</option><option>Sénégal</option><option>Autre pays</option>
+                  </select><span class="erreur" aria-live="polite"></span></div>
+                <div class="groupe plein"><label for="co-tel">Téléphone</label><input id="co-tel" name="tel" type="tel" autocomplete="tel"><span class="erreur" aria-live="polite"></span></div>
+                <label class="consentement plein"><input type="checkbox" name="compte"><span>Créer un compte pour suivre mes commandes</span></label>
+              </div>
+            </div>
+            <div class="tunnel__actions">
+              <button class="btn btn--plein" type="submit">Continuer vers la livraison</button>
+              <a class="lien-simple" href="panier.html">Retour <span class="fleche"></span></a>
+            </div>
+          </form>
+
+          <!-- Étape 3 : livraison -->
+          <form class="etape" data-etape="livraison" data-titre="Mode de <em>livraison</em>" hidden novalidate>
+            <fieldset class="choix" data-note="Prototype : Colissimo Signature (offert), Chronopost Express (14 €), Retrait au showroom à Paris (offert). Transporteurs, délais et tarifs à confirmer.">
+              <legend class="surtitre">Livraison à domicile</legend>
+              <label class="choix__option"><input type="radio" name="mode" value="standard" checked data-libelle="Livraison standard"><span><b>Livraison standard</b><small class="a-confirmer">Transporteur et délai à confirmer</small></span><em class="a-confirmer">Tarif à confirmer</em></label>
+              <label class="choix__option"><input type="radio" name="mode" value="express" data-libelle="Livraison express"><span><b>Livraison express</b><small class="a-confirmer">Transporteur et délai à confirmer</small></span><em class="a-confirmer">Tarif à confirmer</em></label>
+              <label class="choix__option"><input type="radio" name="mode" value="retrait" data-libelle="Retrait"><span><b>Retrait</b><small class="a-confirmer">Lieu de retrait à confirmer</small></span><em class="a-confirmer">À confirmer</em></label>
+            </fieldset>
+            <div class="zones" data-note="Prototype : Europe 19 €, Sénégal 25 € (droits inclus), International 35 € — tarifs fictifs.">
+              <h2>Autres zones</h2>
+              <p>Europe, Sénégal et international : zones, transporteurs et tarifs seront paramétrés dans le back-office.</p>
+            </div>
+            <div class="tunnel__actions">
+              <button class="btn btn--plein" type="submit">Continuer vers le paiement</button>
+              <button class="lien-simple" type="button" data-retour="infos">Retour <span class="fleche"></span></button>
+            </div>
+          </form>
+
+          <!-- Étape 4 : paiement -->
+          <form class="etape" data-etape="paiement" data-titre="<em>Paiement</em>" hidden novalidate>
+            <fieldset class="choix">
+              <legend class="sr-only">Moyen de paiement</legend>
+              <label class="choix__option"><input type="radio" name="paiement" value="carte" checked data-libelle="Carte bancaire"><span><b>Carte bancaire</b><small>Paiement 3-D Secure via le prestataire de paiement</small></span></label>
+              <div class="module-paiement" data-note="Prestataire recommandé : Stripe (Payment Element), en mode test jusqu'à la configuration du compte de la Maison. Les données de carte ne transitent jamais par le site.">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="1"/><path d="M3 10h18M7 15h4"/></svg>
+                <p><b>Module de paiement sécurisé</b>Les champs de carte seront fournis par le prestataire de paiement (Phase 3, mode test). Aucun numéro de carte n'est saisi sur cette maquette.</p>
+              </div>
+              <label class="choix__option est-inactif"><input type="radio" name="paiement" value="paypal" disabled><span><b>PayPal</b><small>À confirmer</small></span><i class="pastille">À confirmer</i></label>
+              <label class="choix__option est-inactif"><input type="radio" name="paiement" value="applepay" disabled><span><b>Apple Pay</b><small>À confirmer</small></span><i class="pastille">À confirmer</i></label>
+              <p class="surtitre choix__zone">Sénégal</p>
+              <label class="choix__option est-inactif"><input type="radio" name="paiement" value="wave" disabled><span><b>Wave</b><small>Paiement mobile</small></span><i class="pastille">Prévu · non activé</i></label>
+              <label class="choix__option est-inactif"><input type="radio" name="paiement" value="om" disabled><span><b>Orange Money</b><small>Paiement mobile</small></span><i class="pastille">Prévu · non activé</i></label>
+            </fieldset>
+            <label class="consentement"><input type="checkbox" name="cgv" required><span>J'accepte les conditions générales de vente et la politique de confidentialité. *</span></label>
+            <p class="message-form" role="status" aria-live="polite"></p>
+            <p class="encart encart--alerte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>
+              <span>Maquette : aucun paiement n'est demandé et aucune commande n'est créée.</span></p>
+            <div class="tunnel__actions">
+              <button class="btn btn--plein" type="submit">Valider la commande (aperçu)</button>
+              <button class="lien-simple" type="button" data-retour="livraison">Retour <span class="fleche"></span></button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="tunnel__cote">
+          <div class="recap" data-recap aria-label="Récapitulatif"></div>
+        </aside>
+      </div>
+
+      <!-- Confirmation (aperçu) -->
+      <div class="confirmation" data-etape="confirmation" hidden tabindex="-1">
+        <div class="succes__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2>Merci<span data-conf-prenom></span></h2>
+        <p class="confirmation__texte">Voici l'écran que verra le client après un paiement accepté. <strong>Aucune commande n'a été créée et aucun paiement n'a été effectué.</strong></p>
+        <div class="confirmation__cartes">
+          <div class="panneau"><p class="surtitre">Livraison</p><p class="fort" data-conf-mode></p><p data-conf-adresse></p><p class="a-confirmer">Date estimée à confirmer</p></div>
+          <div class="panneau"><p class="surtitre">Paiement</p><p class="fort" data-conf-paiement></p><p class="a-confirmer">Total : à confirmer</p><p>Facture disponible dans Mon compte</p></div>
+          <div class="panneau"><p class="surtitre">Contenu</p><p class="fort" data-conf-nb></p><p data-conf-liste></p></div>
+        </div>
+        <div class="actions"><a class="btn btn--plein" href="suivi.html">Suivre ma commande</a><a class="btn" href="index.html">Retour à l'accueil</a></div>
+        <p class="bandeau-demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Aperçu de démonstration : le numéro de commande sera attribué par la boutique en ligne.</p>
+      </div>
+    </section>

@@ -35,9 +35,9 @@
 
           <p class="etiquette-champ etiquette-champ--seule" id="label-format">Format</p>
           <fieldset class="formats" aria-labelledby="label-format" data-note="Prototype : 50 ml — 145 € · 100 ml — 210 € · Recharge (épuisée). Contenances à confirmer.">
-            <label><input type="radio" name="format" value="1" checked><span>Contenance à confirmer</span></label>
-            <label><input type="radio" name="format" value="2"><span>Second format à confirmer</span></label>
-            <label><input type="radio" name="format" value="3" disabled><span>Recharge — indisponible</span></label>
+            <label><input type="radio" name="format" value="gowe-1" checked><span>Contenance à confirmer</span></label>
+            <label><input type="radio" name="format" value="gowe-2"><span>Second format à confirmer</span></label>
+            <label><input type="radio" name="format" value="recharge" disabled><span>Recharge — indisponible</span></label>
           </fieldset>
 
           <div class="achat">
@@ -47,7 +47,7 @@
               <input id="qte" type="number" value="1" min="1" max="10" inputmode="numeric">
               <button type="button" data-plus aria-label="Augmenter la quantité">+</button>
             </div>
-            <button class="btn btn--plein" type="button" data-ajout-panier>Ajouter au panier</button>
+            <button class="btn btn--plein" type="button" data-ajout-panier data-format>Ajouter au panier</button>
             <button class="favori" type="button" aria-pressed="false" aria-label="Ajouter à mes favoris" data-favori>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
             </button>
@@ -105,7 +105,7 @@
       <p class="surtitre revele">À découvrir aussi</p>
       <h2 class="titre revele" id="titre-aussi">Prolonger <em>le souvenir</em></h2>
       <div class="cartes-3" data-note="Prototype : Coffret Découverte (68 €), GOWE 50 ml (145 €), Échantillon GOWE (6 €). Formats et prix à confirmer.">
-        <a class="carte-format revele" href="creations.html#formats">
+        <a class="carte-format revele" href="boutique.html">
           <div class="carte-format__media"><img src="assets/img/JARAAF_photo_2_flacon_coffret.png" alt="" loading="lazy" style="object-position:35% 50%"></div>
           <h3>Coffret</h3><p class="a-confirmer">Composition à confirmer</p>
           <p class="carte-format__prix"><span class="a-confirmer">Prix à confirmer</span><small>TTC</small></p>
@@ -115,7 +115,7 @@
           <h3>GOWE — second format</h3><p class="a-confirmer">Contenance à confirmer</p>
           <p class="carte-format__prix"><span class="a-confirmer">Prix à confirmer</span><small>TTC</small></p>
         </a>
-        <a class="carte-format revele" data-delai="2" href="creations.html#formats">
+        <a class="carte-format revele" data-delai="2" href="boutique.html">
           <div class="carte-format__media"><img src="assets/img/JARAAF_photo_3_univers_olfactif.png" alt="" loading="lazy" style="object-position:68% 50%"></div>
           <h3>Échantillon GOWE</h3><p class="a-confirmer">Format à confirmer</p>
           <p class="carte-format__prix"><span class="a-confirmer">Prix à confirmer</span><small>TTC</small></p>

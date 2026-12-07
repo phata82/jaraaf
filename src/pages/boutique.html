@@ -1,0 +1,90 @@
+<!-- titre: Boutique — JARAAF · Parfums, coffrets, échantillons -->
+<!-- description: La boutique JARAAF : GOWE, coffret et échantillon. Prix affichés TTC. -->
+<!-- actif: boutique -->
+
+    <section class="page-entete" aria-labelledby="titre-page">
+      <nav class="ariane revele" aria-label="Fil d'Ariane"><ol><li><a href="index.html">Accueil</a></li><li aria-current="page">Boutique</li></ol></nav>
+      <div class="boutique__tete">
+        <div>
+          <h1 class="titre revele" id="titre-page">Boutique</h1>
+          <p class="chapo revele" data-delai="1"><span data-nb-produits>5</span> références · prix TTC</p>
+        </div>
+        <div class="boutique__outils revele">
+          <div class="filtres" role="group" aria-label="Filtrer par catégorie" data-filtres>
+            <button type="button" aria-pressed="true" data-filtre="tous">Tout</button>
+            <button type="button" aria-pressed="false" data-filtre="parfums">Parfums</button>
+            <button type="button" aria-pressed="false" data-filtre="coffrets">Coffrets</button>
+            <button type="button" aria-pressed="false" data-filtre="echantillons">Échantillons</button>
+          </div>
+          <div class="groupe groupe--tri">
+            <label class="sr-only" for="tri">Trier</label>
+            <select id="tri" data-tri>
+              <option value="pertinence">Trier : pertinence</option>
+              <option value="nom">Trier : nom (A → Z)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapitre sans-haut" aria-label="Produits">
+      <ul class="produits" data-liste-produits data-note="Prototype : GOWE 100 ml (210 €), GOWE 50 ml (145 €), Coffret Découverte 3 × 10 ml (68 €), Recharge 100 ml (165 €, rupture), Échantillon 2 ml (6 €). Contenances et prix à confirmer.">
+        <li class="produit-carte revele" data-rubrique="parfums" data-ordre="1" data-nom="GOWE 1">
+          <a class="produit-carte__media" href="gowe.html" tabindex="-1" aria-hidden="true"><img src="assets/img/JARAAF_photo_2_flacon_coffret.png" alt="" loading="lazy" style="object-position:62% 50%"></a>
+          <h2><a href="gowe.html">GOWE</a></h2>
+          <p class="produit-carte__detail a-confirmer">Format principal · contenance à confirmer</p>
+          <p class="produit-carte__prix"><span class="a-confirmer">Prix à confirmer</span><small>TTC</small></p>
+          <button class="btn btn--plein" type="button" data-ajout-panier="gowe-1">Ajouter au panier</button>
+        </li>
+        <li class="produit-carte revele" data-delai="1" data-rubrique="parfums" data-ordre="2" data-nom="GOWE 2">
+          <a class="produit-carte__media" href="gowe.html" tabindex="-1" aria-hidden="true"><img src="assets/img/JARAAF_photo_1_banniere_accueil.png" alt="" loading="lazy" style="object-position:100% 50%"></a>
+          <h2><a href="gowe.html">GOWE</a></h2>
+          <p class="produit-carte__detail a-confirmer">Second format · contenance à confirmer</p>
+          <p class="produit-carte__prix"><span class="a-confirmer">Prix à confirmer</span><small>TTC</small></p>
+          <button class="btn btn--plein" type="button" data-ajout-panier="gowe-2">Ajouter au panier</button>
+        </li>
+        <li class="produit-carte revele" data-delai="2" data-rubrique="coffrets" data-ordre="3" data-nom="Coffret">
+          <a class="produit-carte__media" href="gowe.html" tabindex="-1" aria-hidden="true"><img src="assets/img/JARAAF_photo_2_flacon_coffret.png" alt="" loading="lazy" style="object-position:30% 50%"></a>
+          <h2><a href="gowe.html">Coffret</a></h2>
+          <p class="produit-carte__detail a-confirmer">Composition à confirmer</p>
+          <p class="produit-carte__prix"><span class="a-confirmer">Prix à confirmer</span><small>TTC</small></p>
+          <button class="btn btn--plein" type="button" data-ajout-panier="coffret">Ajouter au panier</button>
+        </li>
+        <li class="produit-carte revele" data-rubrique="parfums" data-ordre="4" data-nom="GOWE Recharge">
+          <a class="produit-carte__media" href="gowe.html" tabindex="-1" aria-hidden="true"><img src="assets/img/JARAAF_photo_4_visuel_editorial.png" alt="" loading="lazy"></a>
+          <h2><a href="gowe.html">GOWE — Recharge</a></h2>
+          <p class="produit-carte__detail a-confirmer">Format à confirmer</p>
+          <p class="produit-carte__prix"><span class="a-confirmer">Prix à confirmer</span><small>TTC</small></p>
+          <span class="pastille pastille--rupture">Indisponible</span>
+          <button class="btn" type="button" data-prevenir>Me prévenir</button>
+        </li>
+        <li class="produit-carte revele" data-delai="1" data-rubrique="echantillons" data-ordre="5" data-nom="Échantillon GOWE">
+          <a class="produit-carte__media" href="gowe.html" tabindex="-1" aria-hidden="true"><img src="assets/img/JARAAF_photo_3_univers_olfactif.png" alt="" loading="lazy" style="object-position:68% 50%"></a>
+          <h2><a href="gowe.html">Échantillon GOWE</a></h2>
+          <p class="produit-carte__detail a-confirmer">Format à confirmer</p>
+          <p class="produit-carte__prix"><span class="a-confirmer">Prix à confirmer</span><small>TTC</small></p>
+          <button class="btn btn--plein" type="button" data-ajout-panier="echantillon">Ajouter au panier</button>
+        </li>
+        <li class="conseil revele" data-delai="2" data-rubrique="tous" data-ordre="99" data-nom="zzz">
+          <p class="surtitre">Conseil</p>
+          <h2>Trouver son format</h2>
+          <p data-note="Prototype : « Le Coffret Découverte permet de porter GOWE une semaine avant de choisir le flacon. » (contenu du coffret non confirmé).">Une question sur les formats ou un cadeau ? La Maison vous conseille.</p>
+          <a class="lien-simple" href="contact.html">Écrire à la Maison <span class="fleche"></span></a>
+        </li>
+      </ul>
+      <p class="journal__vide" hidden data-vide>Aucune référence dans cette catégorie pour le moment.</p>
+      <p class="mention-fictive" style="margin-top:2rem">Catalogue de démonstration : références, contenances, prix et stocks seront gérés depuis le back-office.</p>
+    </section>
+
+    <section class="engagements-bande" aria-label="Nos engagements">
+      <ul class="engagements">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7z"/><circle cx="6" cy="17.5" r="1.6"/><circle cx="16.5" cy="17.5" r="1.6"/></svg>
+          <div><h3>Livraison</h3><p class="a-confirmer" data-note="Prototype : offerte en France dès 150 €, en Europe dès 250 €">Zones et tarifs à confirmer</p></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11Z"/></svg>
+          <div><h3>Échantillon GOWE</h3><p class="a-confirmer" data-note="Prototype : offert avec chaque commande">Offre à confirmer</p></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
+          <div><h3>Écrin signature</h3><p>Le coffret noir JARAAF, gravé de motifs géométriques.</p></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <div><h3>Paiement sécurisé</h3><p>Carte bancaire. <span class="a-confirmer" data-note="Prototype : PayPal, Apple Pay">Autres moyens à confirmer.</span></p></div></li>
+      </ul>
+    </section>
