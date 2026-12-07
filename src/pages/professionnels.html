@@ -1,0 +1,68 @@
+<!-- titre: Espace professionnel — JARAAF · Distribution et partenariats -->
+<!-- description: Distributeurs, parfumeries, concept stores et hôtels : faites une demande de partenariat avec la Maison JARAAF. -->
+<!-- actif: pro -->
+
+    <section class="pro-hero" aria-labelledby="titre-page">
+      <div class="pro-hero__media" aria-hidden="true"><img src="assets/img/JARAAF_photo_1_banniere_accueil.png" alt=""></div>
+      <div class="pro-hero__contenu">
+        <nav class="ariane revele" aria-label="Fil d'Ariane"><ol><li><a href="index.html">Accueil</a></li><li aria-current="page">Espace professionnel</li></ol></nav>
+        <p class="surtitre revele">Espace professionnel</p>
+        <h1 class="titre revele" id="titre-page">Porter la mémoire <em>plus loin</em></h1>
+        <p class="chapo revele" data-delai="1">Distributeurs, parfumeries de niche, concept stores, hôtels : partageons la première création de la Maison.</p>
+        <a class="btn btn--or revele" data-delai="2" href="#demande">Faire une demande</a>
+      </div>
+    </section>
+
+    <section class="chapitre" aria-labelledby="titre-facons">
+      <p class="surtitre revele">Collaborer</p>
+      <h2 class="titre revele" id="titre-facons">Trois façons <em>de travailler ensemble</em></h2>
+      <ul class="facons" data-note="Titres repris du prototype ; descriptions et conditions commerciales à confirmer par la Maison.">
+        <li class="revele"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg>
+          <h3>Distribution</h3><p>Parfumeries de niche et boutiques sélectives.</p></li>
+        <li class="revele" data-delai="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6"/></svg>
+          <h3>Hôtellerie</h3><p>Une signature olfactive pour des lieux d'exception.</p></li>
+        <li class="revele" data-delai="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
+          <h3>Cadeaux d'affaires</h3><p>Le coffret JARAAF pour vos clients et partenaires.</p></li>
+      </ul>
+    </section>
+
+    <section class="chapitre frise-section" id="demande" aria-labelledby="titre-demande">
+      <div class="grille-pro">
+        <div>
+          <p class="surtitre revele">Demande de partenariat</p>
+          <h2 class="titre revele" id="titre-demande">Parlons <em>de votre projet</em></h2>
+          <p class="revele">Après réception de votre demande :</p>
+          <ol class="etapes revele" data-note="Prototype : « réponse sous 5 jours ouvrés », « catalogue et tarifs professionnels » (délais et documents à confirmer).">
+            <li>La Maison étudie votre demande.</li>
+            <li>Un échange est organisé pour comprendre votre projet.</li>
+            <li>Les conditions professionnelles vous sont transmises.</li>
+          </ol>
+          <p class="encart"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+            <span>Délai de réponse et conditions commerciales à confirmer par la Maison.</span></p>
+        </div>
+
+        <div class="panneau">
+          <form class="formulaire" data-form-demo novalidate>
+            <div class="groupe"><label for="pro-societe">Société *</label><input id="pro-societe" name="societe" autocomplete="organization" required><span class="erreur" aria-live="polite"></span></div>
+            <div class="groupe"><label for="pro-type">Type d'activité *</label>
+              <select id="pro-type" name="type" required>
+                <option value="">Choisir…</option><option>Parfumerie</option><option>Concept store</option><option>Hôtellerie</option><option>Distributeur</option><option>Cadeaux d'affaires</option><option>Autre</option>
+              </select><span class="erreur" aria-live="polite"></span></div>
+            <div class="groupe"><label for="pro-nom">Nom et prénom *</label><input id="pro-nom" name="nom" autocomplete="name" required><span class="erreur" aria-live="polite"></span></div>
+            <div class="groupe"><label for="pro-email">E-mail professionnel *</label><input id="pro-email" name="email" type="email" autocomplete="email" required><span class="erreur" aria-live="polite"></span></div>
+            <div class="groupe"><label for="pro-tel">Téléphone</label><input id="pro-tel" name="telephone" type="tel" autocomplete="tel"><span class="erreur" aria-live="polite"></span></div>
+            <div class="groupe"><label for="pro-pays">Pays *</label><input id="pro-pays" name="pays" autocomplete="country-name" required><span class="erreur" aria-live="polite"></span></div>
+            <div class="groupe plein"><label for="pro-message">Votre projet *</label><textarea id="pro-message" name="message" required></textarea><span class="erreur" aria-live="polite"></span></div>
+            <label class="consentement plein"><input type="checkbox" name="consentement" required><span>J'accepte que JARAAF utilise ces informations pour répondre à ma demande. *</span></label>
+            <p class="message-form plein" role="status" aria-live="polite"></p>
+            <div class="plein"><button class="btn btn--plein" type="submit">Envoyer la demande</button></div>
+          </form>
+          <div class="succes" hidden data-succes tabindex="-1">
+            <div class="succes__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <h2>Demande enregistrée</h2>
+            <p>Maquette : aucune donnée n'a été envoyée. En production, la demande sera transmise à la Maison et un accusé de réception vous sera adressé par e-mail.</p>
+            <div class="actions"><a class="btn" href="index.html">Retour à l'accueil</a><a class="btn btn--or" href="gowe.html">Découvrir GOWE</a></div>
+          </div>
+        </div>
+      </div>
+    </section>

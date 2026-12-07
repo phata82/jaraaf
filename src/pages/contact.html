@@ -1,0 +1,40 @@
+<!-- titre: Contact — JARAAF · Les parfums de la mémoire -->
+<!-- description: Contactez la Maison JARAAF : question sur GOWE, une commande ou un partenariat. -->
+<!-- actif: contact -->
+
+    <section class="page-entete" aria-labelledby="titre-page">
+      <nav class="ariane revele" aria-label="Fil d'Ariane"><ol><li><a href="index.html">Accueil</a></li><li aria-current="page">Contact</li></ol></nav>
+      <h1 class="titre revele" id="titre-page">Nous <em>écrire</em></h1>
+      <p class="chapo revele" data-delai="1">Une question sur GOWE, une commande ou un projet : la Maison vous répond.</p>
+    </section>
+
+    <section class="grille-contact" aria-label="Formulaire et coordonnées">
+      <div class="panneau">
+        <form class="formulaire" data-form-demo novalidate>
+          <div class="groupe"><label for="c-nom">Nom et prénom *</label><input id="c-nom" name="nom" autocomplete="name" required><span class="erreur" aria-live="polite"></span></div>
+          <div class="groupe"><label for="c-email">E-mail *</label><input id="c-email" name="email" type="email" autocomplete="email" required><span class="erreur" aria-live="polite"></span></div>
+          <div class="groupe plein"><label for="c-sujet">Sujet *</label>
+            <select id="c-sujet" name="sujet" required>
+              <option value="">Choisir…</option><option>Question sur GOWE</option><option>Ma commande</option><option>Partenariat professionnel</option><option>Presse</option><option>Autre</option>
+            </select><span class="erreur" aria-live="polite"></span></div>
+          <div class="groupe plein"><label for="c-message">Message *</label><textarea id="c-message" name="message" required></textarea><span class="erreur" aria-live="polite"></span></div>
+          <label class="consentement plein"><input type="checkbox" name="consentement" required><span>J'accepte que JARAAF utilise ces informations pour répondre à mon message. *</span></label>
+          <p class="message-form plein" role="status" aria-live="polite"></p>
+          <div class="plein"><button class="btn btn--plein" type="submit">Envoyer</button></div>
+        </form>
+        <div class="succes" hidden data-succes tabindex="-1">
+          <div class="succes__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h2>Message enregistré</h2>
+          <p>Maquette : aucune donnée n'a été envoyée. En production, votre message sera transmis à la Maison.</p>
+          <div class="actions"><a class="btn" href="index.html">Retour à l'accueil</a></div>
+        </div>
+      </div>
+
+      <aside class="coordonnees" aria-label="Coordonnées" data-note="Prototype : e-mail et téléphone fictifs, showroom à Paris, atelier à Dakar, horaires. Non repris : coordonnées à fournir.">
+        <div><h2>E-mail</h2><p class="fort a-confirmer">Adresse à fournir</p></div>
+        <div><h2>Téléphone</h2><p class="fort a-confirmer">Numéro à fournir</p><p class="a-confirmer">Horaires à confirmer</p></div>
+        <div><h2>Adresse</h2><p class="a-confirmer">Showroom ou atelier : à confirmer</p></div>
+        <div><h2>Réseaux</h2><p class="reseau"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg><span class="a-confirmer">Comptes à fournir</span></p></div>
+        <figure><div class="arche"><img src="assets/img/JARAAF_photo_4_visuel_editorial.png" alt="" loading="lazy"></div></figure>
+      </aside>
+    </section>

@@ -16,7 +16,8 @@ Site officiel et plateforme e-commerce de la maison de parfum JARAAF.
 ## Contenu
 
 - [`docs/PHASE-1-CONCEPTION.md`](docs/PHASE-1-CONCEPTION.md) : dossier de conception.
-- [`maquette/`](maquette/) : maquette HTML/CSS/JS de la page d'accueil, sans dépendance.
+- [`maquette/`](maquette/) : maquette HTML/CSS/JS des pages publiques (accueil, La Maison, Nos créations, fiche GOWE, Journal, article, Espace pro, Contact, Mon compte), sans dépendance.
+- [`src/pages/`](src/pages/) : contenu de chaque page ; [`outils/generer-pages.sh`](outils/generer-pages.sh) y ajoute l'en-tête et le pied communs et écrit `maquette/<page>.html`. Après une modification : `bash outils/generer-pages.sh`.
 
 ## Voir la maquette
 

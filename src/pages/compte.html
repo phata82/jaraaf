@@ -1,0 +1,68 @@
+<!-- titre: Mon compte — JARAAF -->
+<!-- description: Espace client JARAAF : commandes, adresses, informations personnelles et préférences. -->
+<!-- actif: compte -->
+
+    <section class="page-entete" aria-labelledby="titre-page">
+      <nav class="ariane revele" aria-label="Fil d'Ariane"><ol><li><a href="index.html">Accueil</a></li><li aria-current="page">Mon compte</li></ol></nav>
+      <h1 class="titre revele" id="titre-page">Mon <em>compte</em></h1>
+      <p class="bandeau-demo revele" data-note="Prototype : compte fictif « Claire » avec commandes et adresse. Non repris : l'authentification arrive en Phase 3.">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        Aperçu de l'espace client : connexion et données réelles en Phase 3.
+      </p>
+    </section>
+
+    <section class="compte" data-onglets>
+      <ul class="compte__menu" role="tablist" aria-label="Rubriques du compte">
+        <li><button type="button" role="tab" id="o-commandes" aria-controls="p-commandes" aria-selected="true">Mes commandes</button></li>
+        <li><button type="button" role="tab" id="o-adresses" aria-controls="p-adresses" aria-selected="false" tabindex="-1">Mes adresses</button></li>
+        <li><button type="button" role="tab" id="o-infos" aria-controls="p-infos" aria-selected="false" tabindex="-1">Mes informations</button></li>
+        <li><button type="button" role="tab" id="o-favoris" aria-controls="p-favoris" aria-selected="false" tabindex="-1">Mes favoris</button></li>
+        <li><button type="button" role="tab" id="o-prefs" aria-controls="p-prefs" aria-selected="false" tabindex="-1">Préférences</button></li>
+        <li><a href="index.html">Déconnexion</a></li>
+      </ul>
+
+      <div>
+        <div class="compte__panneau" role="tabpanel" id="p-commandes" aria-labelledby="o-commandes">
+          <h2>Mes commandes</h2>
+          <div class="tableau-defile">
+            <table class="tableau">
+              <thead><tr><th scope="col">Commande</th><th scope="col">Date</th><th scope="col">Statut</th><th scope="col">Total</th></tr></thead>
+              <tbody><tr><td class="vide" colspan="4"><p>Aucune commande pour le moment.</p><a class="btn btn--or" href="gowe.html">Découvrir GOWE</a></td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="compte__panneau" role="tabpanel" id="p-adresses" aria-labelledby="o-adresses" hidden>
+          <h2>Mes adresses</h2>
+          <p style="color:var(--ivoire-doux)">Aucune adresse enregistrée. Les adresses de livraison et de facturation seront gérées ici.</p>
+        </div>
+
+        <div class="compte__panneau" role="tabpanel" id="p-infos" aria-labelledby="o-infos" hidden>
+          <h2>Mes informations</h2>
+          <form class="formulaire" data-form-demo novalidate>
+            <div class="groupe"><label for="i-prenom">Prénom *</label><input id="i-prenom" name="prenom" autocomplete="given-name" required><span class="erreur" aria-live="polite"></span></div>
+            <div class="groupe"><label for="i-nom">Nom *</label><input id="i-nom" name="nom" autocomplete="family-name" required><span class="erreur" aria-live="polite"></span></div>
+            <div class="groupe plein"><label for="i-email">E-mail *</label><input id="i-email" name="email" type="email" autocomplete="email" required><span class="erreur" aria-live="polite"></span></div>
+            <p class="message-form plein" role="status" aria-live="polite"></p>
+            <div class="plein"><button class="btn btn--plein" type="submit">Enregistrer</button></div>
+          </form>
+          <div class="succes" hidden data-succes tabindex="-1">
+            <div class="succes__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <h2>Informations vérifiées</h2>
+            <p>Maquette : rien n'a été enregistré ni envoyé.</p>
+          </div>
+        </div>
+
+        <div class="compte__panneau" role="tabpanel" id="p-favoris" aria-labelledby="o-favoris" hidden>
+          <h2>Mes favoris</h2>
+          <p style="color:var(--ivoire-doux)">Aucun favori pour le moment. Ajoutez GOWE à vos favoris depuis sa fiche.</p>
+        </div>
+
+        <div class="compte__panneau" role="tabpanel" id="p-prefs" aria-labelledby="o-prefs" hidden>
+          <h2>Préférences</h2>
+          <label class="interrupteur"><p>Recevoir la lettre de la Maison</p><input type="checkbox" role="switch"></label>
+          <label class="interrupteur" style="border-top:0"><p>Être prévenu des prochaines créations</p><input type="checkbox" role="switch"></label>
+          <p class="mention-fictive" style="margin-top:1rem">Maquette : les préférences ne sont pas enregistrées.</p>
+        </div>
+      </div>
+    </section>

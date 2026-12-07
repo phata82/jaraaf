@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Maison — JARAAF · Les parfums de la mémoire</title>
+  <meta name="description" content="L'histoire de JARAAF, maison de parfum de niche : souvenirs d'enfance, transmission et senteurs d'encens, pour une identité olfactive africaine contemporaine.">
+  <meta name="theme-color" content="#0E0C0A">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="La Maison — JARAAF · Les parfums de la mémoire">
+  <meta property="og:description" content="L'histoire de JARAAF, maison de parfum de niche : souvenirs d'enfance, transmission et senteurs d'encens, pour une identité olfactive africaine contemporaine.">
+  <meta property="og:image" content="assets/img/JARAAF_photo_1_banniere_accueil.png">
+  <link rel="alternate" hreflang="fr" href="maison.html">
+  <link rel="icon" href="assets/img/embleme-or.png">
+  <!-- Maquette : polices Google. En production, auto-hébergées (RGPD + performance). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/maquette.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="maison">
+  <!-- Fichier généré par outils/generer-pages.sh à partir de src/pages/maison.html : modifier la source, pas ce fichier. -->
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <pattern id="motif-tri" width="84" height="72" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M0 72 42 0 84 72Z"/><path d="M14 64 42 16 70 64Z"/><path d="M28 56 42 32 56 56Z"/><path d="M42 0 84 0 63 36Z" opacity=".6"/>
+        </g>
+      </pattern>
+    </defs>
+  </svg>
+
+  <div class="haut" id="haut">
+    <p class="annonce" data-note="Prototype : « Livraison offerte en France dès 150 € · Échantillon GOWE offert ». Offres à confirmer par JARAAF avant affichage.">GOWE · Première création de la Maison JARAAF</p>
+    <header class="entete">
+      <div class="entete__gauche">
+        <button class="burger" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><span></span><span></span></button>
+        <nav class="entete__nav" aria-label="Navigation principale">
+          <a href="maison.html" aria-current="page">La Maison</a>
+          <a href="creations.html">Nos créations</a>
+          <a href="creations.html#formats" data-note="Boutique complète (catalogue, filtres, panier) : Phase 3">Boutique</a>
+          <a href="journal.html">Journal</a>
+        </nav>
+      </div>
+      <a class="entete__marque" href="index.html" aria-label="JARAAF — accueil"><img src="assets/img/embleme-or.png" alt="JARAAF" width="642" height="889"></a>
+      <div class="entete__outils">
+        <a class="masque-mobile" href="professionnels.html">Espace pro</a>
+        <a class="masque-mobile" href="contact.html">Contact</a>
+        <span class="langue masque-mobile" role="group" aria-label="Langue"><button aria-current="true" lang="fr">FR</button><span aria-hidden="true">/</span><button lang="en" data-note="Version anglaise : à venir">EN</button></span>
+        <button class="ouvrir-recherche" type="button" aria-label="Rechercher sur le site" aria-controls="recherche">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        </button>
+        <a class="masque-mobile" href="compte.html" aria-label="Mon compte">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        </a>
+        <a class="panier" href="#" data-panier aria-label="Panier, 0 article">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="panier__compte">0</span>
+        </a>
+      </div>
+    </header>
+  </div>
+
+  <div class="menu-mobile" id="menu-mobile" aria-hidden="true">
+    <ol>
+      <li><a href="maison.html" aria-current="page">La Maison</a></li>
+      <li><a href="creations.html">Nos créations</a></li>
+      <li><a href="creations.html#formats">Boutique</a></li>
+      <li><a href="journal.html">Journal</a></li>
+      <li><a href="professionnels.html">Espace pro</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ol>
+    <div class="menu-mobile__pied">
+      <a href="compte.html">Mon compte</a>
+      <span><span style="color:var(--or)">FR</span> · EN</span>
+    </div>
+  </div>
+
+  <div class="recherche" id="recherche" role="dialog" aria-modal="true" aria-labelledby="titre-recherche" hidden>
+    <div class="recherche__boite">
+      <h2 class="sr-only" id="titre-recherche">Recherche du site</h2>
+      <div class="recherche__champ">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <label class="sr-only" for="q">Rechercher</label>
+        <input id="q" type="search" placeholder="Rechercher un parfum, un récit, une page…" autocomplete="off">
+        <button class="fermer-recherche" type="button" aria-label="Fermer la recherche">Fermer</button>
+      </div>
+      <p class="recherche__titre">Suggestions</p>
+      <ul class="recherche__resultats">
+        <li><a href="gowe.html"><span>Création</span>GOWE — Une mémoire que l'on porte</a></li>
+        <li><a href="creations.html"><span>Créations</span>Nos créations</a></li>
+        <li><a href="maison.html"><span>Maison</span>Composer avec la mémoire</a></li>
+        <li><a href="journal.html"><span>Journal</span>Récits de la Maison</a></li>
+        <li><a href="professionnels.html"><span>Professionnels</span>Espace professionnel</a></li>
+        <li><a href="contact.html"><span>Service client</span>Écrire à la Maison</a></li>
+        <li><a href="compte.html"><span>Compte</span>Mon compte et mes commandes</a></li>
+      </ul>
+      <p class="recherche__vide" hidden>Aucun résultat. Essayez « GOWE », « Maison » ou « Journal ».</p>
+    </div>
+  </div>
+
+  <main id="contenu">
+
+    <!-- En-tête -->
+    <section class="page-entete" aria-labelledby="titre-page">
+      <div class="manifeste__motif" aria-hidden="true"><svg class="motif"><rect width="100%" height="100%" fill="url(#motif-tri)"/></svg></div>
+      <div class="page-entete__grille">
+        <div>
+          <p class="surtitre revele">La Maison</p>
+          <h1 class="titre revele" id="titre-page">Composer avec <em>la mémoire</em></h1>
+        </div>
+        <p class="chapo revele" data-delai="1" data-note="Prototype : « JARAAF est née d'un souvenir précis : une cour de Saint-Louis… » (texte fictif). Texte actuel issu du cahier des charges.">
+          JARAAF s'appuie sur une histoire personnelle, culturelle et familiale : les souvenirs d'enfance, la transmission, et ces senteurs d'encens qui ont marqué l'histoire de son fondateur.
+        </p>
+      </div>
+    </section>
+
+    <!-- Visuel en arche -->
+    <section class="visuel-arche" aria-label="Visuel">
+      <figure class="revele">
+        <div class="arche"><img src="assets/img/JARAAF_photo_4_visuel_editorial.png" alt="Le flacon GOWE dans la lumière rasante d'une arche ouverte, près d'un panneau sculpté de triangles." width="765" height="509" loading="lazy"></div>
+        <figcaption class="legende">Architecture : arche, pierre, lumière rasante</figcaption>
+      </figure>
+    </section>
+
+    <!-- Chapitre I -->
+    <section class="chapitre sans-haut" aria-labelledby="titre-nom">
+      <div class="deux-col">
+        <div>
+          <p class="surtitre revele">Chapitre I</p>
+          <h2 class="titre revele" id="titre-nom">Un nom, <em>une mémoire</em></h2>
+        </div>
+        <div class="revele" data-delai="1">
+          <p class="a-confirmer" data-note="Prototype : « Jaraaf désigne, au Sénégal, celui qui porte la parole et garde la mémoire d'une communauté. » Signification à confirmer par la Maison.">La signification du nom JARAAF et son lien avec la Maison : texte à fournir.</p>
+          <p>La Maison porte une ambition : faire émerger une identité olfactive africaine contemporaine dans l'univers de la parfumerie de luxe, élégante, singulière et internationale.</p>
+          <p class="mention-fictive">Textes à valider par la Maison.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Citation -->
+    <section class="citation-bande" aria-label="Citation">
+      <blockquote class="revele" data-note="Prototype : citation fictive attribuée à la fondation. Remplacée par la signature officielle tant qu'aucune citation n'est fournie.">
+        <p>« GOWE : une mémoire que l'on porte. »</p>
+        <cite>— JARAAF, Les parfums de la mémoire</cite>
+      </blockquote>
+    </section>
+
+    <!-- Principes -->
+    <section class="chapitre" aria-labelledby="titre-principes">
+      <p class="surtitre revele">Nos principes</p>
+      <h2 class="titre revele" id="titre-principes">Trois règles <em>de composition</em></h2>
+      <ol class="principes" data-note="Titres du prototype ; descriptions à valider (le prototype mentionne des matières « travaillées à Grasse », non confirmé).">
+        <li class="revele"><b>01</b><h3>Mémoire</h3><p>Chaque parfum part d'un souvenir réel : un lieu, un moment, une émotion.</p></li>
+        <li class="revele" data-delai="1"><b>02</b><h3>Matière</h3><p>Des matières choisies pour ce qu'elles racontent, sélectionnées avec exigence.</p></li>
+        <li class="revele" data-delai="2"><b>03</b><h3>Retenue</h3><p>Peu de créations, et le temps qu'il faut pour chacune.</p></li>
+      </ol>
+    </section>
+
+    <!-- Savoir-faire / frise -->
+    <section class="chapitre frise-section" aria-labelledby="titre-frise">
+      <p class="surtitre revele">Savoir-faire</p>
+      <h2 class="titre revele" id="titre-frise">De l'idée <em>au flacon</em></h2>
+      <ol class="frise" data-note="Prototype : 2019 L'idée · 2022 La rencontre · 2024 127 essais · 2026 Le lancement (dates et chiffres fictifs).">
+        <li class="revele"><b class="a-confirmer">Date</b><h3>L'idée</h3><p>Un carnet de souvenirs olfactifs.</p></li>
+        <li class="revele" data-delai="1"><b class="a-confirmer">Date</b><h3>La rencontre</h3><p>Avec le parfumeur qui traduit ces souvenirs.</p></li>
+        <li class="revele" data-delai="2"><b class="a-confirmer">Date</b><h3>Les essais</h3><p>Jusqu'à trouver l'accord de GOWE.</p></li>
+        <li class="revele" data-delai="3"><b class="a-confirmer">Date</b><h3>Le lancement</h3><p>GOWE, première création de la Maison.</p></li>
+      </ol>
+      <p class="mention-fictive" style="margin-top:2rem">Dates et étapes à confirmer par la Maison.</p>
+    </section>
+
+    <!-- Appel -->
+    <section class="appel" aria-labelledby="titre-appel">
+      <h2 id="titre-appel" class="revele">Découvrir la première création</h2>
+      <a class="btn btn--plein revele" href="gowe.html">Découvrir GOWE</a>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="pied__haut">
+      <div class="pied__marque">
+        <img src="assets/img/logo-or.png" alt="JARAAF" width="878" height="1191" loading="lazy">
+        <p>Les parfums de la mémoire</p>
+      </div>
+      <div class="pied__colonnes">
+        <nav aria-labelledby="p-maison"><h2 id="p-maison">Maison</h2>
+          <ul><li><a href="maison.html">La Maison</a></li><li><a href="creations.html">Nos créations</a></li><li><a href="journal.html">Journal</a></li></ul></nav>
+        <nav aria-labelledby="p-service"><h2 id="p-service">Service client</h2>
+          <ul><li><a href="contact.html">Contact</a></li><li><a href="compte.html">Suivre une commande</a></li><li><a href="#">Livraisons et retours</a></li><li><a href="#">Questions fréquentes</a></li></ul></nav>
+        <nav aria-labelledby="p-pro"><h2 id="p-pro">Professionnels</h2>
+          <ul><li><a href="professionnels.html">Espace professionnel</a></li><li><a href="contact.html">Presse</a></li><li><a href="#" class="a-confirmer" data-note="Points de vente à fournir">Points de vente</a></li></ul></nav>
+        <div class="pied__lettre">
+          <h2>La lettre de la Maison</h2>
+          <p>Récits, lancements et invitations.</p>
+          <form class="form-lettre form-lettre--pied" novalidate>
+            <div class="champ">
+              <label class="sr-only" for="courriel-pied">Adresse e-mail</label>
+              <input id="courriel-pied" name="courriel" type="email" autocomplete="email" placeholder="adresse@email.com" required>
+              <button type="submit" aria-label="S'inscrire à la lettre"><span class="fleche"></span></button>
+            </div>
+            <p class="pied__mention">En vous inscrivant, vous acceptez notre politique de confidentialité.</p>
+            <p class="message-form" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="pied__bas">
+      <span>© 2026 JARAAF · <a href="#">Mentions légales</a> · <a href="#">CGV</a> · <a href="#">Confidentialité</a> · <a href="#">Cookies</a></span>
+      <span class="a-confirmer" data-note="Prototype : Carte · PayPal · Apple Pay — Wave et Orange Money (bientôt)">Carte bancaire · autres moyens de paiement à confirmer</span>
+      <span class="selecteur" data-note="Architecture multidevise : autres devises activables depuis le back-office">France · EUR € · Français</span>
+    </div>
+  </footer>
+
+  <aside class="cookies" id="cookies" aria-labelledby="titre-cookies" role="dialog" aria-modal="false">
+    <h2 id="titre-cookies">Votre confidentialité</h2>
+    <p>Nous utilisons des cookies nécessaires au fonctionnement du site et, avec votre accord, des cookies de mesure d'audience. Vous pouvez modifier votre choix à tout moment.</p>
+    <div class="cookies__actions">
+      <button class="refuser" type="button">Tout refuser</button>
+      <button class="accepter" type="button">Tout accepter</button>
+      <button class="preferences" type="button">Personnaliser</button>
+    </div>
+  </aside>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <button class="bascule-notes" type="button" aria-pressed="false">Annotations</button>
+  <script src="assets/js/maquette.js" defer></script>
+</body>
+</html>

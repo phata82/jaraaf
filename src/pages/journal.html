@@ -1,0 +1,76 @@
+<!-- titre: Le Journal — JARAAF · Récits de la Maison -->
+<!-- description: Le Journal de la Maison JARAAF : histoires et inspirations, patrimoine olfactif africain, coulisses de la création. -->
+<!-- actif: journal -->
+
+    <section class="page-entete" aria-labelledby="titre-page">
+      <nav class="ariane revele" aria-label="Fil d'Ariane"><ol><li><a href="index.html">Accueil</a></li><li aria-current="page">Journal</li></ol></nav>
+      <h1 class="titre revele" id="titre-page">Le <em>Journal</em></h1>
+      <p class="chapo revele" data-delai="1">Récits, lieux et matières : ce qui nourrit les parfums de la mémoire.</p>
+    </section>
+
+    <section class="chapitre sans-haut" aria-label="Articles du Journal">
+      <div class="filtres revele" role="group" aria-label="Filtrer par rubrique" data-filtres>
+        <button type="button" aria-pressed="true" data-filtre="tous">Tous</button>
+        <button type="button" aria-pressed="false" data-filtre="matieres">Matières</button>
+        <button type="button" aria-pressed="false" data-filtre="lieux">Lieux</button>
+        <button type="button" aria-pressed="false" data-filtre="rencontres">Rencontres</button>
+      </div>
+
+      <!-- À la une -->
+      <a class="une revele" href="article.html" data-rubrique="matieres" data-note="Prototype : « Le santal, mémoire tiède » (article fictif). Titre et texte à rédiger par la Maison.">
+        <figure class="une__media" style="margin:0">
+          <img src="assets/img/JARAAF_photo_3_univers_olfactif.png" alt="" width="765" height="509" loading="lazy">
+          <figcaption>À la une</figcaption>
+        </figure>
+        <div>
+          <p class="article__rubrique">Matières · À la une</p>
+          <h2>Histoires &amp; inspirations</h2>
+          <p>Les souvenirs, les lieux et les gestes qui deviennent parfums. Premier récit en cours d'écriture.</p>
+          <span class="lien-simple">Lire <span class="fleche"></span></span>
+        </div>
+      </a>
+
+      <div class="journal__grille" data-liste-articles data-note="Prototype : six articles fictifs avec dates et temps de lecture. Rubriques issues du cahier des charges ; textes à rédiger.">
+        <a class="article revele" href="article.html" data-rubrique="lieux">
+          <div class="article__media"><img src="assets/img/JARAAF_photo_4_visuel_editorial.png" alt="" loading="lazy" style="object-position:8% 50%"></div>
+          <span class="article__rubrique">Lieux</span>
+          <h3>Patrimoine olfactif africain</h3>
+          <p>Matières, rituels et savoir-faire, regardés avec un œil d'aujourd'hui.</p>
+          <span class="article__statut">À paraître</span>
+        </a>
+        <a class="article article--motif revele" data-delai="1" href="article.html" data-rubrique="rencontres">
+          <div class="article__media" aria-hidden="true"><svg class="motif"><rect width="100%" height="100%" fill="url(#motif-tri)"/></svg></div>
+          <span class="article__rubrique">Rencontres</span>
+          <h3>Coulisses de la création</h3>
+          <p>De l'intuition à la formule, le temps long d'un parfum.</p>
+          <span class="article__statut">À paraître</span>
+        </a>
+        <a class="article revele" data-delai="2" href="article.html" data-rubrique="matieres">
+          <div class="article__media"><img src="assets/img/JARAAF_photo_2_flacon_coffret.png" alt="" loading="lazy" style="object-position:30% 50%"></div>
+          <span class="article__rubrique">Matières</span>
+          <h3>L'encens, fil de mémoire</h3>
+          <p>Une matière au cœur de l'histoire de la Maison.</p>
+          <span class="article__statut">À paraître</span>
+        </a>
+      </div>
+      <p class="journal__vide" hidden data-vide>Aucun récit dans cette rubrique pour le moment.</p>
+      <p class="mention-fictive" style="margin-top:2rem">Titres provisoires : les articles seront rédigés et publiés depuis le back-office (Phase 4).</p>
+    </section>
+
+    <section class="chapitre frise-section" id="lettre-journal" aria-labelledby="titre-lettre-j">
+      <div class="deux-col">
+        <div>
+          <p class="surtitre revele">La lettre</p>
+          <h2 class="titre revele" id="titre-lettre-j">Recevoir <em>les récits</em></h2>
+        </div>
+        <form class="form-lettre revele" novalidate>
+          <label class="etiquette-champ" for="email-journal">Adresse e-mail</label>
+          <div class="champ champ--bouton">
+            <input id="email-journal" type="email" name="courriel" placeholder="prenom@exemple.com" autocomplete="email" required>
+            <button class="btn btn--plein" type="submit">S'inscrire</button>
+          </div>
+          <label class="consentement"><input type="checkbox" name="consentement" required><span>J'accepte de recevoir la lettre de JARAAF. Désinscription possible à tout moment.</span></label>
+          <p class="message-form" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>

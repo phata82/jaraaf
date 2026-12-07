@@ -7,79 +7,56 @@
   <meta name="description" content="JARAAF, maison de parfumerie de niche. Une identité olfactive africaine contemporaine. Découvrez GOWE, première création : une mémoire que l'on porte.">
   <meta name="theme-color" content="#0E0C0A">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="JARAAF — Les parfums de la mémoire">
-  <meta property="og:description" content="GOWE : une mémoire que l'on porte.">
+  <meta property="og:title" content="JARAAF — Les parfums de la mémoire · Maison de parfumerie de niche">
+  <meta property="og:description" content="JARAAF, maison de parfumerie de niche. Une identité olfactive africaine contemporaine. Découvrez GOWE, première création : une mémoire que l'on porte.">
   <meta property="og:image" content="assets/img/JARAAF_photo_1_banniere_accueil.png">
-  <link rel="alternate" hreflang="fr" href="#">
-  <link rel="alternate" hreflang="en" href="#">
+  <link rel="alternate" hreflang="fr" href="index.html">
   <link rel="icon" href="assets/img/embleme-or.png">
   <!-- Maquette : polices Google. En production, auto-hébergées (RGPD + performance). -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/JARAAF_photo_1_banniere_accueil.png">
   <link rel="stylesheet" href="assets/css/maquette.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "JARAAF",
-    "slogan": "Les parfums de la mémoire",
-    "description": "Maison de parfum de niche – luxe contemporain.",
-    "logo": "assets/img/logo-or.png"
-  }
-  </script>
+  <link rel="stylesheet" href="assets/css/pages.css">
 </head>
-<body>
+<body data-page="index">
+  <!-- Fichier généré par outils/generer-pages.sh à partir de src/pages/index.html : modifier la source, pas ce fichier. -->
   <a class="skip" href="#contenu">Aller au contenu</a>
 
-  <!-- Motif géométrique partagé (inspiré des bas-reliefs triangulaires du coffret GOWE) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <pattern id="motif-tri" width="84" height="72" patternUnits="userSpaceOnUse">
         <g fill="none" stroke="currentColor" stroke-width="1">
-          <path d="M0 72 42 0 84 72Z"/>
-          <path d="M14 64 42 16 70 64Z"/>
-          <path d="M28 56 42 32 56 56Z"/>
-          <path d="M42 0 84 0 63 36Z" opacity=".6"/>
+          <path d="M0 72 42 0 84 72Z"/><path d="M14 64 42 16 70 64Z"/><path d="M28 56 42 32 56 56Z"/><path d="M42 0 84 0 63 36Z" opacity=".6"/>
         </g>
       </pattern>
     </defs>
   </svg>
 
-  <!-- ============ BANDEAU + EN-TÊTE ============ -->
   <div class="haut" id="haut">
-    <p class="annonce" data-note="Prototype : « Livraison offerte en France dès 150 € · Échantillon GOWE offert ». Offres à confirmer par JARAAF avant affichage.">
-      GOWE · Première création de la Maison JARAAF
-    </p>
+    <p class="annonce" data-note="Prototype : « Livraison offerte en France dès 150 € · Échantillon GOWE offert ». Offres à confirmer par JARAAF avant affichage.">GOWE · Première création de la Maison JARAAF</p>
     <header class="entete">
       <div class="entete__gauche">
-        <button class="burger" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu">
-          <span></span><span></span>
-        </button>
+        <button class="burger" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><span></span><span></span></button>
         <nav class="entete__nav" aria-label="Navigation principale">
-          <a href="#maison">La Maison</a>
-          <a href="#gowe">Nos créations</a>
-          <a href="#gowe">Boutique</a>
-          <a href="#journal">Journal</a>
+          <a href="maison.html">La Maison</a>
+          <a href="creations.html">Nos créations</a>
+          <a href="creations.html#formats" data-note="Boutique complète (catalogue, filtres, panier) : Phase 3">Boutique</a>
+          <a href="journal.html">Journal</a>
         </nav>
       </div>
-      <a class="entete__marque" href="#" aria-label="JARAAF — accueil">
-        <img src="assets/img/embleme-or.png" alt="JARAAF" width="642" height="889">
-      </a>
+      <a class="entete__marque" href="index.html" aria-label="JARAAF — accueil"><img src="assets/img/embleme-or.png" alt="JARAAF" width="642" height="889"></a>
       <div class="entete__outils">
-        <a class="masque-mobile" href="#univers">Espace pro</a>
-        <a class="masque-mobile" href="#lettre">Contact</a>
-        <span class="langue masque-mobile" role="group" aria-label="Langue">
-          <button aria-current="true" lang="fr">FR</button><span aria-hidden="true">/</span><button lang="en" data-note="Version anglaise : Phase 2">EN</button>
-        </span>
+        <a class="masque-mobile" href="professionnels.html">Espace pro</a>
+        <a class="masque-mobile" href="contact.html">Contact</a>
+        <span class="langue masque-mobile" role="group" aria-label="Langue"><button aria-current="true" lang="fr">FR</button><span aria-hidden="true">/</span><button lang="en" data-note="Version anglaise : à venir">EN</button></span>
         <button class="ouvrir-recherche" type="button" aria-label="Rechercher sur le site" aria-controls="recherche">
           <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
         </button>
-        <a class="masque-mobile" href="#" aria-label="Mon compte">
+        <a class="masque-mobile" href="compte.html" aria-label="Mon compte">
           <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
         </a>
-        <a class="panier" href="#" aria-label="Panier, 0 article">
+        <a class="panier" href="#" data-panier aria-label="Panier, 0 article">
           <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
           <span class="panier__compte">0</span>
         </a>
@@ -87,23 +64,21 @@
     </header>
   </div>
 
-  <!-- Menu mobile plein écran -->
   <div class="menu-mobile" id="menu-mobile" aria-hidden="true">
     <ol>
-      <li><a href="#maison">La Maison</a></li>
-      <li><a href="#gowe">Nos créations</a></li>
-      <li><a href="#gowe">Boutique</a></li>
-      <li><a href="#journal">Journal</a></li>
-      <li><a href="#univers">Espace pro</a></li>
-      <li><a href="#lettre">Contact</a></li>
+      <li><a href="maison.html">La Maison</a></li>
+      <li><a href="creations.html">Nos créations</a></li>
+      <li><a href="creations.html#formats">Boutique</a></li>
+      <li><a href="journal.html">Journal</a></li>
+      <li><a href="professionnels.html">Espace pro</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ol>
     <div class="menu-mobile__pied">
-      <a href="#">Mon compte</a>
+      <a href="compte.html">Mon compte</a>
       <span><span style="color:var(--or)">FR</span> · EN</span>
     </div>
   </div>
 
-  <!-- Fenêtre de recherche -->
   <div class="recherche" id="recherche" role="dialog" aria-modal="true" aria-labelledby="titre-recherche" hidden>
     <div class="recherche__boite">
       <h2 class="sr-only" id="titre-recherche">Recherche du site</h2>
@@ -115,11 +90,13 @@
       </div>
       <p class="recherche__titre">Suggestions</p>
       <ul class="recherche__resultats">
-        <li><a href="#gowe"><span>Création</span>GOWE — Une mémoire que l'on porte</a></li>
-        <li><a href="#maison"><span>Maison</span>Notre histoire</a></li>
-        <li><a href="#journal"><span>Journal</span>Récits de la Maison</a></li>
-        <li><a href="#univers"><span>Professionnels</span>Espace professionnel</a></li>
-        <li><a href="#lettre"><span>Service client</span>Contact et lettre de la Maison</a></li>
+        <li><a href="gowe.html"><span>Création</span>GOWE — Une mémoire que l'on porte</a></li>
+        <li><a href="creations.html"><span>Créations</span>Nos créations</a></li>
+        <li><a href="maison.html"><span>Maison</span>Composer avec la mémoire</a></li>
+        <li><a href="journal.html"><span>Journal</span>Récits de la Maison</a></li>
+        <li><a href="professionnels.html"><span>Professionnels</span>Espace professionnel</a></li>
+        <li><a href="contact.html"><span>Service client</span>Écrire à la Maison</a></li>
+        <li><a href="compte.html"><span>Compte</span>Mon compte et mes commandes</a></li>
       </ul>
       <p class="recherche__vide" hidden>Aucun résultat. Essayez « GOWE », « Maison » ou « Journal ».</p>
     </div>
@@ -160,7 +137,7 @@
         <p>« Un parfum ne décrit pas un lieu. <em>Il rend le souvenir que l'on en garde.</em> »</p>
       </blockquote>
       <p class="manifeste__texte revele" data-delai="2">JARAAF compose des parfums comme on écrit des souvenirs : avec retenue, des matières vraies et le temps qu'il faut.</p>
-      <a class="lien revele" data-delai="3" href="#">Lire notre histoire <span class="fleche"></span></a>
+      <a class="lien revele" data-delai="3" href="maison.html">Lire notre histoire <span class="fleche"></span></a>
     </section>
 
     <!-- ============ 3. GOWE — PREMIÈRE CRÉATION ============ -->
@@ -193,7 +170,7 @@
 
           <div class="gowe__actions revele" data-delai="3">
             <button class="btn btn--noir" type="button" data-ajout-panier>Ajouter au panier</button>
-            <a class="btn btn--sombre" href="#">Découvrir</a>
+            <a class="btn btn--sombre" href="gowe.html">Découvrir</a>
           </div>
         </div>
       </div>
@@ -205,19 +182,19 @@
       <h2 class="titre revele" id="titre-univers">Entrer dans <em>la Maison</em></h2>
 
       <div class="univers__grille">
-        <a class="carte-univers revele" href="#">
+        <a class="carte-univers revele" href="maison.html">
           <div class="carte-univers__media"><img src="assets/img/JARAAF_photo_3_univers_olfactif.png" alt="" loading="lazy" style="object-position:30% 50%"></div>
           <h3>La Maison</h3>
           <p>Une histoire de mémoire et de matières.</p>
           <span class="lien-simple">Découvrir <span class="fleche"></span></span>
         </a>
-        <a class="carte-univers revele" data-delai="1" href="#journal">
+        <a class="carte-univers revele" data-delai="1" href="journal.html">
           <div class="carte-univers__media"><img src="assets/img/JARAAF_photo_4_visuel_editorial.png" alt="" loading="lazy" style="object-position:45% 50%"></div>
           <h3>Le Journal</h3>
           <p>Récits, lieux, rencontres.</p>
           <span class="lien-simple">Découvrir <span class="fleche"></span></span>
         </a>
-        <a class="carte-univers revele" data-delai="2" href="#">
+        <a class="carte-univers revele" data-delai="2" href="professionnels.html">
           <div class="carte-univers__media"><img src="assets/img/JARAAF_photo_1_banniere_accueil.png" alt="" loading="lazy" style="object-position:100% 50%"></div>
           <h3>Espace professionnel</h3>
           <p>Distributeurs, parfumeries, concept stores.</p>
@@ -233,25 +210,25 @@
           <p class="surtitre revele">Journal</p>
           <h2 class="titre revele" id="titre-journal">Récits de <em>la Maison</em></h2>
         </div>
-        <a class="lien revele" href="#">Tout le Journal <span class="fleche"></span></a>
+        <a class="lien revele" href="journal.html">Tout le Journal <span class="fleche"></span></a>
       </div>
 
       <div class="journal__grille" data-note="Prototype : trois articles fictifs (« Le santal, mémoire tiède », « La cour, après la pluie », « Composer à Grasse, penser à Dakar »). Remplacés par les rubriques du CDC tant que les textes ne sont pas écrits.">
-        <a class="article revele" href="#">
+        <a class="article revele" href="article.html">
           <div class="article__media"><img src="assets/img/JARAAF_photo_3_univers_olfactif.png" alt="" loading="lazy" style="object-position:22% 50%"></div>
           <span class="article__rubrique">Matières</span>
           <h3>Histoires &amp; inspirations</h3>
           <p>Les souvenirs, les lieux et les gestes qui deviennent parfums.</p>
           <span class="article__statut">Premiers récits à paraître</span>
         </a>
-        <a class="article article--motif revele" data-delai="1" href="#">
+        <a class="article article--motif revele" data-delai="1" href="article.html">
           <div class="article__media" aria-hidden="true"><svg class="motif"><rect width="100%" height="100%" fill="url(#motif-tri)"/></svg></div>
           <span class="article__rubrique">Lieux</span>
           <h3>Patrimoine olfactif africain</h3>
           <p>Matières, rituels et savoir-faire, regardés avec un œil d'aujourd'hui.</p>
           <span class="article__statut">Premiers récits à paraître</span>
         </a>
-        <a class="article revele" data-delai="2" href="#">
+        <a class="article revele" data-delai="2" href="article.html">
           <div class="article__media"><img src="assets/img/JARAAF_photo_4_visuel_editorial.png" alt="" loading="lazy" style="object-position:8% 50%"></div>
           <span class="article__rubrique">Rencontres</span>
           <h3>Coulisses de la création</h3>
@@ -303,7 +280,6 @@
     </section>
   </main>
 
-  <!-- ============ PIED DE PAGE ============ -->
   <footer class="pied">
     <div class="pied__haut">
       <div class="pied__marque">
@@ -312,11 +288,11 @@
       </div>
       <div class="pied__colonnes">
         <nav aria-labelledby="p-maison"><h2 id="p-maison">Maison</h2>
-          <ul><li><a href="#maison">La Maison</a></li><li><a href="#gowe">Nos créations</a></li><li><a href="#journal">Journal</a></li></ul></nav>
+          <ul><li><a href="maison.html">La Maison</a></li><li><a href="creations.html">Nos créations</a></li><li><a href="journal.html">Journal</a></li></ul></nav>
         <nav aria-labelledby="p-service"><h2 id="p-service">Service client</h2>
-          <ul><li><a href="#">Contact</a></li><li><a href="#">Suivre une commande</a></li><li><a href="#">Livraisons et retours</a></li><li><a href="#">Questions fréquentes</a></li></ul></nav>
+          <ul><li><a href="contact.html">Contact</a></li><li><a href="compte.html">Suivre une commande</a></li><li><a href="#">Livraisons et retours</a></li><li><a href="#">Questions fréquentes</a></li></ul></nav>
         <nav aria-labelledby="p-pro"><h2 id="p-pro">Professionnels</h2>
-          <ul><li><a href="#univers">Espace professionnel</a></li><li><a href="#">Presse</a></li><li><a href="#" class="a-confirmer" data-note="Points de vente à fournir">Points de vente</a></li></ul></nav>
+          <ul><li><a href="professionnels.html">Espace professionnel</a></li><li><a href="contact.html">Presse</a></li><li><a href="#" class="a-confirmer" data-note="Points de vente à fournir">Points de vente</a></li></ul></nav>
         <div class="pied__lettre">
           <h2>La lettre de la Maison</h2>
           <p>Récits, lancements et invitations.</p>
@@ -339,7 +315,6 @@
     </div>
   </footer>
 
-  <!-- ============ CONSENTEMENT COOKIES (RGPD) ============ -->
   <aside class="cookies" id="cookies" aria-labelledby="titre-cookies" role="dialog" aria-modal="false">
     <h2 id="titre-cookies">Votre confidentialité</h2>
     <p>Nous utilisons des cookies nécessaires au fonctionnement du site et, avec votre accord, des cookies de mesure d'audience. Vous pouvez modifier votre choix à tout moment.</p>
@@ -351,9 +326,7 @@
   </aside>
 
   <div class="toast" role="status" aria-live="polite"></div>
-
   <button class="bascule-notes" type="button" aria-pressed="false">Annotations</button>
-
   <script src="assets/js/maquette.js" defer></script>
 </body>
 </html>
