@@ -270,3 +270,12 @@ button.lien-simple { background: none; border: 0; cursor: pointer; font-family: 
   .formulaire--3 .groupe, .formulaire--3 .plein { grid-column: 1 / -1; }
   .formulaire--3 .mob-demi { grid-column: span 1; }
 }
+
+/* Accueil : bouton « Défiler » vers la section suivante */
+.defiler { transition: color .3s; }
+.defiler:hover, .defiler:focus-visible { color: var(--ivoire); }
+@media (max-width: 1023px) {
+  body[data-page="index"] .banniere { padding-bottom: 7.5rem; }
+  .defiler { display: inline-flex; flex-direction: column; writing-mode: horizontal-tb; gap: .7rem; left: 50%; right: auto; bottom: 1.5rem; transform: translateX(-50%); }
+  .defiler::after { height: 2.75rem; }
+}
