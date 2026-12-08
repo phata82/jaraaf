@@ -205,3 +205,68 @@ button.lien-simple { background: none; border: 0; cursor: pointer; font-family: 
   .choix__option em, .choix__option .pastille { margin-left: 2.2rem; }
   .ajout { inset: auto 0 0 0; width: 100%; max-width: none; }
 }
+
+/* ==========================================================================
+   Écrans mobiles du prototype (≤ 719 px) et tablette
+   ========================================================================== */
+.retour-mobile { display: none; align-items: center; justify-content: center; width: 2.4rem; height: 2.4rem; margin-left: -.5rem; color: var(--ivoire); }
+.retour-mobile .icone { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.menu-mobile__pied { flex-wrap: wrap; gap: 1rem 1.5rem; }
+
+/* Pied de page : accordéons sur mobile, colonnes ouvertes ailleurs */
+.pied__groupe details > summary { list-style: none; cursor: default; }
+.pied__groupe details > summary::-webkit-details-marker { display: none; }
+.pied__groupe summary h2 { display: inline; }
+
+@media (max-width: 1023px) {
+  .avec-retour .burger { display: none; }
+  .avec-retour .retour-mobile { display: inline-flex; }
+}
+
+@media (max-width: 719px) {
+  /* Pied */
+  .pied__colonnes { grid-template-columns: 1fr; gap: 0; }
+  .pied__groupe { border-bottom: 1px solid var(--noir-ligne); }
+  .pied__groupe details > summary { cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 0; }
+  .pied__groupe summary h2 { margin: 0; }
+  .pied__groupe details > summary::after { content: "+"; color: var(--or); font-size: 1.1rem; line-height: 1; transition: transform .3s var(--doux); }
+  .pied__groupe details[open] > summary::after { transform: rotate(45deg); }
+  .pied__groupe details ul { padding-bottom: 1.25rem; }
+  .pied__lettre { padding-top: 2rem; }
+
+  /* Journal de l'accueil : lignes compactes (vignette + texte) */
+  body[data-page="index"] .journal__grille { grid-template-columns: 1fr; gap: 0; }
+  body[data-page="index"] .journal__grille .article { grid-template-columns: 110px 1fr; grid-template-rows: auto auto 1fr; gap: .35rem 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--noir-ligne); align-content: start; }
+  body[data-page="index"] .journal__grille .article__media { grid-row: 1 / span 4; aspect-ratio: 1 / 1.1; }
+  body[data-page="index"] .journal__grille .article h3 { font-size: 1.2rem; }
+  body[data-page="index"] .journal__grille .article p { font-size: .82rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  /* Page Journal : cartes empilées, visuel 16/10 */
+  body[data-page="journal"] .journal__grille .article__media { aspect-ratio: 16 / 10; }
+
+  /* Boutique : grille 2 colonnes, filtres défilants */
+  .boutique__outils { flex-wrap: nowrap; flex-direction: column; align-items: stretch; }
+  .boutique__outils .filtres { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(var(--marge) * -1); padding: 0 var(--marge) .25rem; scrollbar-width: none; }
+  .boutique__outils .filtres::-webkit-scrollbar { display: none; }
+  .boutique__outils .filtres button { flex: none; white-space: nowrap; }
+  .groupe--tri select { width: 100%; min-width: 0; }
+  .produits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem .9rem; }
+  .produit-carte h2 { font-size: 1.15rem; }
+  .produit-carte__detail { font-size: .72rem; }
+  .produit-carte__prix { font-size: .8rem; flex-wrap: wrap; gap: .2rem .5rem; }
+  .produit-carte .btn { padding-left: .5rem; padding-right: .5rem; font-size: .6rem; letter-spacing: .14em; }
+  .produits .conseil { grid-column: 1 / -1; min-height: 0; }
+
+  /* Fiche produit : image pleine largeur, vignettes en points */
+  .galerie__principale { margin: 0 calc(var(--marge) * -1); aspect-ratio: 4 / 5; touch-action: pan-y; }
+  .galerie__vignettes { display: flex; justify-content: center; gap: .6rem; margin-top: 1rem; }
+  .galerie__vignettes button { width: .5rem; height: .5rem; aspect-ratio: auto; border-radius: 50%; border: 1px solid var(--or); opacity: .5; padding: 0; position: relative; }
+  .galerie__vignettes button::after { content: ""; position: absolute; inset: -.6rem; }
+  .galerie__vignettes button[aria-pressed="true"] { background: var(--or); opacity: 1; }
+  .galerie__vignettes img { display: none; }
+
+  /* Commande : code postal et ville côte à côte */
+  .formulaire--3 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .formulaire--3 .groupe, .formulaire--3 .plein { grid-column: 1 / -1; }
+  .formulaire--3 .mob-demi { grid-column: span 1; }
+}

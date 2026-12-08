@@ -321,7 +321,28 @@
       img.style.objectPosition = b.dataset.pos || '50% 50%';
       if (legende) legende.textContent = b.dataset.legende || '';
     }));
+    // Mobile : balayer l'image principale pour changer de visuel
+    const zone = g.querySelector('.galerie__principale');
+    let depart = null;
+    zone.addEventListener('touchstart', (e) => { depart = e.touches[0].clientX; }, { passive: true });
+    zone.addEventListener('touchend', (e) => {
+      if (depart === null) return;
+      const dx = e.changedTouches[0].clientX - depart;
+      depart = null;
+      if (Math.abs(dx) < 40 || !boutons.length) return;
+      const i = boutons.findIndex((x) => x.getAttribute('aria-pressed') === 'true');
+      const n = (Math.max(i, 0) + (dx < 0 ? 1 : -1) + boutons.length) % boutons.length;
+      boutons[n].click();
+    });
   });
+
+  // Pied de page : accordéons fermés sur mobile, ouverts au-delà
+  const mqPied = window.matchMedia('(max-width: 719px)');
+  const pieds = [...document.querySelectorAll('.pied__groupe details')];
+  const majPied = () => pieds.forEach((d) => { d.open = !mqPied.matches; });
+  majPied();
+  mqPied.addEventListener('change', majPied);
+  pieds.forEach((d) => d.querySelector('summary').addEventListener('click', (e) => { if (!mqPied.matches) e.preventDefault(); }));
 
   // Quantité
   document.querySelectorAll('[data-quantite]').forEach((q) => {

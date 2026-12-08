@@ -1,6 +1,7 @@
 <!-- titre: Commande — JARAAF -->
 <!-- description: Finaliser votre commande JARAAF : informations, livraison, paiement. -->
 <!-- actif: panier -->
+<!-- retour: panier.html -->
 
     <section class="tunnel" aria-labelledby="titre-page" data-tunnel>
       <ol class="etapes-commande" aria-label="Étapes de la commande">
@@ -33,8 +34,8 @@
                 <div class="groupe demi"><label for="co-prenom">Prénom *</label><input id="co-prenom" name="prenom" autocomplete="given-name" required><span class="erreur" aria-live="polite"></span></div>
                 <div class="groupe demi"><label for="co-nom">Nom *</label><input id="co-nom" name="nom" autocomplete="family-name" required><span class="erreur" aria-live="polite"></span></div>
                 <div class="groupe plein"><label for="co-adresse">Adresse *</label><input id="co-adresse" name="adresse" autocomplete="street-address" required><span class="erreur" aria-live="polite"></span></div>
-                <div class="groupe"><label for="co-cp">Code postal *</label><input id="co-cp" name="cp" autocomplete="postal-code" required><span class="erreur" aria-live="polite"></span></div>
-                <div class="groupe"><label for="co-ville">Ville *</label><input id="co-ville" name="ville" autocomplete="address-level2" required><span class="erreur" aria-live="polite"></span></div>
+                <div class="groupe mob-demi"><label for="co-cp">Code postal *</label><input id="co-cp" name="cp" autocomplete="postal-code" required><span class="erreur" aria-live="polite"></span></div>
+                <div class="groupe mob-demi"><label for="co-ville">Ville *</label><input id="co-ville" name="ville" autocomplete="address-level2" required><span class="erreur" aria-live="polite"></span></div>
                 <div class="groupe"><label for="co-pays">Pays *</label>
                   <select id="co-pays" name="pays" autocomplete="country-name" required data-note="Pays de livraison ouverts : à confirmer (zones paramétrables dans le back-office).">
                     <option value="">Choisir…</option><option>France</option><option>Belgique</option><option>Suisse</option><option>Sénégal</option><option>Autre pays</option>

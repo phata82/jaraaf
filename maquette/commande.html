@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="assets/css/pages.css">
   <link rel="stylesheet" href="assets/css/boutique.css">
 </head>
-<body data-page="commande">
+<body data-page="commande" class="avec-retour">
   <!-- Fichier généré par outils/generer-pages.sh à partir de src/pages/commande.html : modifier la source, pas ce fichier. -->
   <a class="skip" href="#contenu">Aller au contenu</a>
 
@@ -39,6 +39,7 @@
     <header class="entete">
       <div class="entete__gauche">
         <button class="burger" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><span></span><span></span></button>
+        <a class="retour-mobile" href="panier.html" aria-label="Retour"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
         <nav class="entete__nav" aria-label="Navigation principale">
           <a href="maison.html">La Maison</a>
           <a href="creations.html">Nos créations</a>
@@ -75,6 +76,7 @@
       <li><a href="contact.html">Contact</a></li>
     </ol>
     <div class="menu-mobile__pied">
+      <a href="suivi.html">Suivre une commande</a>
       <a href="compte.html">Mon compte</a>
       <span><span style="color:var(--or)">FR</span> · EN</span>
     </div>
@@ -138,8 +140,8 @@
                 <div class="groupe demi"><label for="co-prenom">Prénom *</label><input id="co-prenom" name="prenom" autocomplete="given-name" required><span class="erreur" aria-live="polite"></span></div>
                 <div class="groupe demi"><label for="co-nom">Nom *</label><input id="co-nom" name="nom" autocomplete="family-name" required><span class="erreur" aria-live="polite"></span></div>
                 <div class="groupe plein"><label for="co-adresse">Adresse *</label><input id="co-adresse" name="adresse" autocomplete="street-address" required><span class="erreur" aria-live="polite"></span></div>
-                <div class="groupe"><label for="co-cp">Code postal *</label><input id="co-cp" name="cp" autocomplete="postal-code" required><span class="erreur" aria-live="polite"></span></div>
-                <div class="groupe"><label for="co-ville">Ville *</label><input id="co-ville" name="ville" autocomplete="address-level2" required><span class="erreur" aria-live="polite"></span></div>
+                <div class="groupe mob-demi"><label for="co-cp">Code postal *</label><input id="co-cp" name="cp" autocomplete="postal-code" required><span class="erreur" aria-live="polite"></span></div>
+                <div class="groupe mob-demi"><label for="co-ville">Ville *</label><input id="co-ville" name="ville" autocomplete="address-level2" required><span class="erreur" aria-live="polite"></span></div>
                 <div class="groupe"><label for="co-pays">Pays *</label>
                   <select id="co-pays" name="pays" autocomplete="country-name" required data-note="Pays de livraison ouverts : à confirmer (zones paramétrables dans le back-office).">
                     <option value="">Choisir…</option><option>France</option><option>Belgique</option><option>Suisse</option><option>Sénégal</option><option>Autre pays</option>
@@ -226,12 +228,12 @@
         <p>Les parfums de la mémoire</p>
       </div>
       <div class="pied__colonnes">
-        <nav aria-labelledby="p-maison"><h2 id="p-maison">Maison</h2>
-          <ul><li><a href="maison.html">La Maison</a></li><li><a href="creations.html">Nos créations</a></li><li><a href="journal.html">Journal</a></li></ul></nav>
-        <nav aria-labelledby="p-service"><h2 id="p-service">Service client</h2>
-          <ul><li><a href="contact.html">Contact</a></li><li><a href="suivi.html">Suivre une commande</a></li><li><a href="#">Livraisons et retours</a></li><li><a href="#">Questions fréquentes</a></li></ul></nav>
-        <nav aria-labelledby="p-pro"><h2 id="p-pro">Professionnels</h2>
-          <ul><li><a href="professionnels.html">Espace professionnel</a></li><li><a href="contact.html">Presse</a></li><li><a href="#" class="a-confirmer" data-note="Points de vente à fournir">Points de vente</a></li></ul></nav>
+        <nav class="pied__groupe" aria-labelledby="p-maison"><details open><summary><h2 id="p-maison">Maison</h2></summary>
+          <ul><li><a href="maison.html">La Maison</a></li><li><a href="creations.html">Nos créations</a></li><li><a href="journal.html">Journal</a></li></ul></details></nav>
+        <nav class="pied__groupe" aria-labelledby="p-service"><details open><summary><h2 id="p-service">Service client</h2></summary>
+          <ul><li><a href="contact.html">Contact</a></li><li><a href="suivi.html">Suivre une commande</a></li><li><a href="#">Livraisons et retours</a></li><li><a href="#">Questions fréquentes</a></li></ul></details></nav>
+        <nav class="pied__groupe" aria-labelledby="p-pro"><details open><summary><h2 id="p-pro">Professionnels</h2></summary>
+          <ul><li><a href="professionnels.html">Espace professionnel</a></li><li><a href="contact.html">Presse</a></li><li><a href="#" class="a-confirmer" data-note="Points de vente à fournir">Points de vente</a></li></ul></details></nav>
         <div class="pied__lettre">
           <h2>La lettre de la Maison</h2>
           <p>Récits, lancements et invitations.</p>
