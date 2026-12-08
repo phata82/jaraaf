@@ -1,0 +1,163 @@
+<!-- titre: Paramètres et sécurité -->
+<!-- actif: parametres -->
+      <div class="a-entete">
+        <div>
+          <p class="a-fil">Système</p>
+          <h1>Paramètres et sécurité</h1>
+          <p class="a-sous">Boutique, utilisateurs, paiements, sauvegardes. Rien n'est enregistré dans cette maquette.</p>
+        </div>
+      </div>
+
+      <div class="a-parametres">
+        <ul class="a-sousmenu" role="tablist" aria-label="Paramètres" aria-orientation="vertical" data-hash>
+          <li role="presentation"><button type="button" role="tab" id="o-general" aria-controls="p-general" aria-selected="true">Général</button></li>
+          <li role="presentation"><button type="button" role="tab" id="o-utilisateurs" aria-controls="p-utilisateurs" aria-selected="false" tabindex="-1">Utilisateurs et rôles</button></li>
+          <li role="presentation"><button type="button" role="tab" id="o-permissions" aria-controls="p-permissions" aria-selected="false" tabindex="-1">Permissions</button></li>
+          <li role="presentation"><button type="button" role="tab" id="o-paiements" aria-controls="p-paiements" aria-selected="false" tabindex="-1">Paiements</button></li>
+          <li role="presentation"><button type="button" role="tab" id="o-journaux" aria-controls="p-journaux" aria-selected="false" tabindex="-1">Journaux d'activité</button></li>
+          <li role="presentation"><button type="button" role="tab" id="o-sauvegardes" aria-controls="p-sauvegardes" aria-selected="false" tabindex="-1">Sauvegardes</button></li>
+          <li role="presentation"><button type="button" role="tab" id="o-securite" aria-controls="p-securite" aria-selected="false" tabindex="-1">Sécurité</button></li>
+        </ul>
+
+        <div>
+          <!-- Général -->
+          <div role="tabpanel" id="p-general" aria-labelledby="o-general" style="display:grid;gap:1.5rem">
+            <form class="a-carte" data-a-demo="Maquette : paramètres vérifiés, rien n'a été enregistré." novalidate>
+              <h2>Boutique</h2>
+              <div class="a-form a-form--2">
+                <div class="a-champ"><label for="g-nom">Nom commercial *</label><input id="g-nom" value="JARAAF" required><span class="a-erreur"></span></div>
+                <div class="a-champ"><label for="g-rs">Raison sociale</label><input id="g-rs" placeholder="À fournir"></div>
+                <div class="a-champ"><label for="g-siren">SIREN / n° de TVA</label><input id="g-siren" placeholder="À fournir"></div>
+                <div class="a-champ"><label for="g-mail">E-mail du service client</label><input id="g-mail" type="email" placeholder="À fournir"><span class="a-erreur"></span></div>
+                <div class="a-champ"><label for="g-fuseau">Fuseau horaire</label><select id="g-fuseau"><option>Europe/Paris</option><option>Africa/Dakar</option></select></div>
+                <div class="a-champ"><label for="g-prix">Prix affichés</label><select id="g-prix"><option>TTC</option><option>HT (professionnels)</option></select></div>
+              </div>
+              <button class="a-btn a-btn--or" type="submit" style="margin-top:1.25rem">Enregistrer</button>
+            </form>
+            <section class="a-carte">
+              <h2>Langues</h2>
+              <div class="a-reglage"><span>Français (FR)<small>Langue par défaut</small></span><input class="a-inter" type="checkbox" checked disabled aria-label="Français actif"></div>
+              <div class="a-reglage"><span>English (EN)<small>Traductions à fournir</small></span><input class="a-inter" type="checkbox" aria-label="Activer l'anglais"></div>
+              <div class="a-reglage" data-note="Prototype : « Wolof (préparation) ». À confirmer par la Maison."><span>Wolof (WO)<small class="a-confirmer">À confirmer</small></span><input class="a-inter" type="checkbox" aria-label="Activer le wolof"></div>
+            </section>
+            <section class="a-carte">
+              <h2>Devises</h2>
+              <div class="a-reglage"><span>Euro (EUR)<small>Devise de référence</small></span><input class="a-inter" type="checkbox" checked disabled aria-label="Euro actif"></div>
+              <div class="a-reglage"><span>Franc CFA (XOF)<small>Parité fixe 1 € = 655,957 F CFA · affichage indicatif</small></span><input class="a-inter" type="checkbox" aria-label="Afficher le franc CFA"></div>
+              <div class="a-reglage"><span>Dollar US (USD)<small>Taux à définir</small></span><input class="a-inter" type="checkbox" aria-label="Afficher le dollar"></div>
+            </section>
+          </div>
+
+          <!-- Utilisateurs -->
+          <div role="tabpanel" id="p-utilisateurs" aria-labelledby="o-utilisateurs" hidden style="display:grid;gap:1.5rem">
+            <div class="a-actions"><button class="a-btn a-btn--or" type="button" data-demo="Maquette : invitation par e-mail avec rôle et double authentification obligatoire (Phase 4).">Inviter un utilisateur</button></div>
+            <div class="a-table-defile">
+              <table class="a-table" data-note="Prototype : 7 utilisateurs fictifs (Aïssatou Sarr — fondatrice, Awa Thiam, Moussa Fall, Fatou Kane, Inès Morel, cabinet comptable…). Non repris : l'équipe réelle sera invitée par la Maison.">
+                <thead><tr><th scope="col">Utilisateur</th><th scope="col">Rôle</th><th scope="col">Double auth.</th><th scope="col">Dernière connexion</th><th scope="col">Statut</th></tr></thead>
+                <tbody><tr><td>Compte de démonstration</td><td>Super admin</td><td><span class="badge">Démo</span></td><td>—</td><td><span class="badge badge--or">Maquette</span></td></tr></tbody>
+              </table>
+            </div>
+            <section class="a-carte">
+              <h2>Rôles proposés</h2>
+              <ul class="a-liste">
+                <li>Super admin <span>Tous les droits, y compris sécurité et sauvegardes</span></li>
+                <li>Admin <span>Tous les modules sauf sécurité et sauvegardes</span></li>
+                <li>Resp. commercial <span>Commandes, clients, partenaires, codes promo</span></li>
+                <li>Resp. stock <span>Stocks, livraisons, produits (stock)</span></li>
+                <li>Resp. marketing <span>Marketing, CMS, lettre, textes produits</span></li>
+                <li>Comptable <span>Finances, factures, rapports</span></li>
+              </ul>
+              <p class="a-sous" style="margin-top:1rem">Proposition issue du prototype, à valider par la Maison.</p>
+            </section>
+          </div>
+
+          <!-- Permissions -->
+          <div role="tabpanel" id="p-permissions" aria-labelledby="o-permissions" hidden style="display:grid;gap:1rem">
+            <p class="a-sous" style="margin:0">Matrice proposée (G = gestion complète, L = lecture seule, — = aucun accès). À valider.</p>
+            <div class="a-table-defile">
+              <table class="a-table a-matrice">
+                <thead><tr><th scope="col">Module</th><th scope="col">Super admin</th><th scope="col">Admin</th><th scope="col">Commercial</th><th scope="col">Stock</th><th scope="col">Marketing</th><th scope="col">Comptable</th></tr></thead>
+                <tbody>
+                  <tr><td>Tableau de bord</td><td>L</td><td>L</td><td>L</td><td>L</td><td>L</td><td>L</td></tr>
+                  <tr><td>Produits</td><td>G</td><td>G</td><td>L</td><td>G</td><td>G</td><td>L</td></tr>
+                  <tr><td>Stocks</td><td>G</td><td>G</td><td>L</td><td>G</td><td>L</td><td>L</td></tr>
+                  <tr><td>Commandes</td><td>G</td><td>G</td><td>G</td><td>L</td><td>L</td><td>L</td></tr>
+                  <tr><td>Clients</td><td>G</td><td>G</td><td>G</td><td>L</td><td>L</td><td>—</td></tr>
+                  <tr><td>Livraisons</td><td>G</td><td>G</td><td>L</td><td>G</td><td>—</td><td>L</td></tr>
+                  <tr><td>Finances et factures</td><td>G</td><td>G</td><td>—</td><td>—</td><td>—</td><td>G</td></tr>
+                  <tr><td>Marketing</td><td>G</td><td>G</td><td>L</td><td>—</td><td>G</td><td>—</td></tr>
+                  <tr><td>Contenus (CMS)</td><td>G</td><td>G</td><td>—</td><td>—</td><td>G</td><td>—</td></tr>
+                  <tr><td>Partenaires</td><td>G</td><td>G</td><td>G</td><td>—</td><td>—</td><td>—</td></tr>
+                  <tr><td>Paramètres et sécurité</td><td>G</td><td>L</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Paiements -->
+          <div role="tabpanel" id="p-paiements" aria-labelledby="o-paiements" hidden style="display:grid;gap:1rem">
+            <p class="a-bandeau a-bandeau--alerte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg><span><b>Aucun paiement réel n'est connecté.</b> Les prestataires seront branchés en mode test, puis en production après validation des comptes de la Maison.</span></p>
+            <div class="a-table-defile">
+              <table class="a-table">
+                <thead><tr><th scope="col">Moyen</th><th scope="col">Prestataire</th><th scope="col">Zones</th><th scope="col">Mode</th><th scope="col">Statut</th></tr></thead>
+                <tbody>
+                  <tr><td>Carte bancaire</td><td>Stripe (recommandé)</td><td>Toutes</td><td>Test</td><td><span class="badge">À configurer</span></td></tr>
+                  <tr><td>PayPal</td><td>PayPal</td><td>Toutes</td><td>—</td><td><span class="badge">À confirmer</span></td></tr>
+                  <tr><td>Apple Pay / Google Pay</td><td>Stripe</td><td>Toutes</td><td>—</td><td><span class="badge">À confirmer</span></td></tr>
+                  <tr><td>Wave</td><td>Wave Sénégal</td><td>Sénégal</td><td>—</td><td><span class="badge">Prévu · non activé</span></td></tr>
+                  <tr><td>Orange Money</td><td>Orange Sénégal</td><td>Sénégal</td><td>—</td><td><span class="badge">Prévu · non activé</span></td></tr>
+                  <tr><td>Virement</td><td>Manuel</td><td>Professionnels</td><td>—</td><td><span class="badge">À confirmer</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Journaux -->
+          <div role="tabpanel" id="p-journaux" aria-labelledby="o-journaux" hidden style="display:grid;gap:1rem">
+            <div class="a-filtres" role="group" aria-label="Type d'événement"><button type="button" aria-pressed="true">Tout</button><button type="button" aria-pressed="false">Connexions</button><button type="button" aria-pressed="false">Modifications</button><button type="button" aria-pressed="false">Exports</button><button type="button" aria-pressed="false">Sécurité</button></div>
+            <div class="a-table-defile">
+              <table class="a-table" data-note="Prototype : événements fictifs (connexions, modifications, blocage après 3 échecs depuis une IP inconnue).">
+                <thead><tr><th scope="col">Date</th><th scope="col">Utilisateur</th><th scope="col">Action</th><th scope="col">Module</th><th scope="col">Adresse IP</th></tr></thead>
+                <tbody><tr><td class="a-vide" colspan="5"><b>Aucun événement</b>Chaque action est journalisée (conservation 12 mois, non modifiable). Les adresses IP sont tronquées.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Sauvegardes -->
+          <div role="tabpanel" id="p-sauvegardes" aria-labelledby="o-sauvegardes" hidden style="display:grid;gap:1.5rem">
+            <div class="a-kpis">
+              <div class="a-kpi"><p>Dernière sauvegarde</p><b>—</b></div>
+              <div class="a-kpi"><p>Rétention</p><b>30 j</b><small>Proposition</small></div>
+              <div class="a-kpi"><p>Hébergement</p><b>UE</b><small>Chiffré</small></div>
+            </div>
+            <div class="a-table-defile">
+              <table class="a-table">
+                <thead><tr><th scope="col">Date</th><th scope="col">Type</th><th scope="col">Taille</th><th scope="col">Statut</th></tr></thead>
+                <tbody><tr><td class="a-vide" colspan="4"><b>Aucune sauvegarde</b>Sauvegardes quotidiennes automatiques dès la mise en production. Restauration réservée au Super admin.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Sécurité -->
+          <div role="tabpanel" id="p-securite" aria-labelledby="o-securite" hidden style="display:grid;gap:1.5rem">
+            <section class="a-carte">
+              <h2>Authentification</h2>
+              <div class="a-reglage"><span>Double authentification obligatoire pour tous les comptes</span><input class="a-inter" type="checkbox" checked aria-label="Double authentification obligatoire"></div>
+              <div class="a-reglage"><span>Blocage temporaire après plusieurs échecs de connexion<small>Seuil et durée à valider</small></span><input class="a-inter" type="checkbox" checked aria-label="Blocage après échecs"></div>
+              <div class="a-reglage"><span>Déconnexion automatique après inactivité<small>Durée à valider</small></span><input class="a-inter" type="checkbox" checked aria-label="Déconnexion automatique"></div>
+              <div class="a-reglage"><span>Connexion par lien magique (sans mot de passe)</span><input class="a-inter" type="checkbox" aria-label="Lien magique"></div>
+            </section>
+            <section class="a-carte">
+              <h2>Mots de passe</h2>
+              <div class="a-form a-form--2">
+                <div class="a-champ"><label for="s-long">Longueur minimale</label><input id="s-long" type="number" value="12" min="8"></div>
+                <div class="a-champ"><label for="s-ren">Renouvellement</label><select id="s-ren"><option>Jamais (recommandé avec la double authentification)</option><option>Tous les 6 mois</option><option>Tous les ans</option></select></div>
+              </div>
+            </section>
+            <section class="a-carte">
+              <div class="a-carte__tete"><h2>Sessions actives</h2><button class="a-btn" type="button" data-demo="Maquette : déconnexion des autres sessions (Phase 4).">Déconnecter les autres sessions</button></div>
+              <ul class="a-liste"><li>Cet appareil <span>Session de démonstration</span></li></ul>
+            </section>
+          </div>
+        </div>
+      </div>

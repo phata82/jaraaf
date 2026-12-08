@@ -1,0 +1,61 @@
+<!-- titre: Marketing -->
+<!-- actif: marketing -->
+      <div class="a-entete">
+        <div>
+          <p class="a-fil">Contenu</p>
+          <h1>Marketing</h1>
+          <p class="a-sous">Codes promo, campagnes et lettre de la Maison.</p>
+        </div>
+      </div>
+
+      <div class="a-onglets" role="tablist" aria-label="Marketing" data-hash>
+        <button type="button" role="tab" id="o-codes" aria-controls="p-codes" aria-selected="true">Codes promo</button>
+        <button type="button" role="tab" id="o-campagnes" aria-controls="p-campagnes" aria-selected="false" tabindex="-1">Campagnes</button>
+        <button type="button" role="tab" id="o-lettre" aria-controls="p-lettre" aria-selected="false" tabindex="-1">Lettre (newsletter)</button>
+      </div>
+
+      <div role="tabpanel" id="p-codes" aria-labelledby="o-codes" class="a-grille-2">
+        <div class="a-table-defile" style="align-self:start">
+          <table class="a-table" data-note="Prototype : MEMOIRE10 (−10 %), BIENVENUE (−5 %), PRESSE2026 (−50 € dès 200 €) — codes fictifs, non créés.">
+            <thead><tr><th scope="col">Code</th><th scope="col">Type</th><th scope="col">Valeur</th><th scope="col">Condition</th><th scope="col">Utilisations</th><th scope="col">Validité</th><th scope="col">Actif</th></tr></thead>
+            <tbody><tr><td class="a-vide" colspan="7"><b>Aucun code</b>Les codes créés ici seront acceptés à l'étape Panier du site.</td></tr></tbody>
+          </table>
+        </div>
+        <section class="a-carte">
+          <h2>Nouveau code</h2>
+          <form class="a-form" data-a-demo="Maquette : code vérifié mais non créé — aucune remise n'est appliquée sur le site." novalidate>
+            <div class="a-champ"><label for="m-code">Code *</label><input id="m-code" required style="text-transform:uppercase" placeholder="EX. : LANCEMENT"><span class="a-erreur"></span></div>
+            <div class="a-champ"><label for="m-type">Type</label><select id="m-type"><option>Pourcentage</option><option>Montant fixe</option><option>Livraison offerte</option></select></div>
+            <div class="a-champ"><label for="m-val">Valeur *</label><input id="m-val" inputmode="decimal" required><span class="a-erreur"></span></div>
+            <div class="a-champ"><label for="m-min">Montant minimum de commande</label><input id="m-min" inputmode="decimal" placeholder="Aucun"></div>
+            <div class="a-champ"><label for="m-lim">Nombre d'utilisations maximum</label><input id="m-lim" type="number" min="1" placeholder="Illimité"></div>
+            <div class="a-champ"><label for="m-deb">Début</label><input id="m-deb" type="date"></div>
+            <div class="a-champ"><label for="m-fin">Fin</label><input id="m-fin" type="date"></div>
+            <button class="a-btn a-btn--or" type="submit">Créer le code</button>
+          </form>
+        </section>
+      </div>
+
+      <div role="tabpanel" id="p-campagnes" aria-labelledby="o-campagnes" hidden style="display:grid;gap:1.5rem">
+        <div class="a-actions"><button class="a-btn a-btn--or" type="button" data-demo="Maquette : création de campagne (e-mail via Brevo) en Phase 4.">Nouvelle campagne</button></div>
+        <div class="a-table-defile">
+          <table class="a-table" data-note="Prototype : « Lancement GOWE » (48 % d'ouverture, 3 120 € de ventes), « Fêtes NOEL2026 », « Sénégal — showroom éphémère » (fictif).">
+            <thead><tr><th scope="col">Campagne</th><th scope="col">Canal</th><th scope="col">Audience</th><th scope="col">Envoi</th><th scope="col" class="num">Ouverture</th><th scope="col" class="num">Ventes</th><th scope="col">Statut</th></tr></thead>
+            <tbody><tr><td class="a-vide" colspan="7"><b>Aucune campagne</b>Calendrier éditorial et campagnes à définir avec la Maison.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="p-lettre" aria-labelledby="o-lettre" hidden style="display:grid;gap:1.5rem">
+        <div class="a-kpis" data-note="Prototype : 1 840 abonnés, 48 % d'ouverture (fictif).">
+          <div class="a-kpi"><p>Abonnés</p><b>0</b><small>Avec consentement explicite</small></div>
+          <div class="a-kpi"><p>Taux d'ouverture moyen</p><b>—</b></div>
+          <div class="a-kpi"><p>Désinscriptions</p><b>0</b></div>
+        </div>
+        <div class="a-table-defile">
+          <table class="a-table">
+            <thead><tr><th scope="col">E-mail</th><th scope="col">Langue</th><th scope="col">Pays</th><th scope="col">Source</th><th scope="col">Date</th></tr></thead>
+            <tbody><tr><td class="a-vide" colspan="5"><b>Aucun abonné</b>Les inscriptions du site (accueil, pied de page, Journal, commande) arriveront ici.</td></tr></tbody>
+          </table>
+        </div>
+      </div>

@@ -1,0 +1,48 @@
+<!-- titre: Facturation et finances -->
+<!-- actif: finances -->
+      <div class="a-entete">
+        <div>
+          <p class="a-fil">Finance</p>
+          <h1>Facturation et finances</h1>
+          <p class="a-sous"><span id="libelle-fin">30 derniers jours</span> · montants TTC en euros.</p>
+        </div>
+        <div class="a-actions">
+          <button class="a-btn" type="button" data-demo="Maquette : export PDF / Excel (Phase 4).">Exporter</button>
+          <button class="a-btn a-btn--or" type="button" data-demo="Maquette : facture manuelle (professionnels) en Phase 4.">Créer une facture</button>
+        </div>
+      </div>
+
+      <div class="a-filtres" role="group" aria-label="Période" data-libelle="#libelle-fin">
+        <button type="button" aria-pressed="false">Aujourd'hui</button><button type="button" aria-pressed="false" data-texte="7 derniers jours">7 jours</button><button type="button" aria-pressed="true" data-texte="30 derniers jours">30 jours</button><button type="button" aria-pressed="false" data-texte="3 derniers mois">3 mois</button><button type="button" aria-pressed="false" data-texte="Année en cours">Année</button>
+      </div>
+
+      <div class="a-kpis" data-note="Prototype : CA, encaissements, remboursements, TVA collectée, frais de paiement (fictifs).">
+        <div class="a-kpi"><p>Chiffre d'affaires</p><b>—</b></div>
+        <div class="a-kpi"><p>Encaissements</p><b>—</b></div>
+        <div class="a-kpi"><p>Remboursements</p><b>—</b></div>
+        <div class="a-kpi"><p>TVA collectée</p><b>—</b></div>
+        <div class="a-kpi"><p>Frais de paiement</p><b>—</b></div>
+      </div>
+
+      <div class="a-grille-2">
+        <section class="a-carte"><div class="a-carte__tete"><h2>CA, encaissements et remboursements</h2><p>Par semaine</p></div><div class="a-graphe-vide">Le graphique apparaîtra avec les premières ventes.</div></section>
+        <section class="a-carte">
+          <h2>Moyens de paiement</h2>
+          <ul class="a-liste" data-note="Prototype : carte 71 %, PayPal 18 %, Apple Pay 11 % (fictif).">
+            <li>Carte bancaire <span>—</span></li><li>PayPal <span class="badge">À confirmer</span></li><li>Apple Pay <span class="badge">À confirmer</span></li><li>Wave <span class="badge">Non activé</span></li><li>Orange Money <span class="badge">Non activé</span></li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="a-carte" aria-labelledby="t-factures">
+        <div class="a-carte__tete"><h2 id="t-factures">Factures et avoirs</h2><p>Numérotation continue · conservation 10 ans</p></div>
+        <div class="a-filtres" role="group" aria-label="Type" style="margin-bottom:1rem"><button type="button" aria-pressed="true">Toutes</button><button type="button" aria-pressed="false">Factures</button><button type="button" aria-pressed="false">Avoirs</button><button type="button" aria-pressed="false">En attente</button></div>
+        <div class="a-table-defile" style="border:0;background:none">
+          <table class="a-table" data-note="Prototype : FA-2026-0408 à 0412 et avoir AV-2026-0009, clients et montants fictifs.">
+            <thead><tr><th scope="col">N°</th><th scope="col">Type</th><th scope="col">Commande</th><th scope="col">Client</th><th scope="col">Date</th><th scope="col" class="num">HT</th><th scope="col" class="num">TVA</th><th scope="col" class="num">TTC</th><th scope="col">Statut</th></tr></thead>
+            <tbody><tr><td class="a-vide" colspan="9"><b>Aucune facture</b>Une facture est générée à chaque commande payée, un avoir à chaque remboursement.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <p class="a-bandeau"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        <span>Mentions légales des factures (raison sociale, SIREN, n° de TVA, adresse du siège) : <b>à fournir par la Maison</b>.</span></p>

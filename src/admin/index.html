@@ -1,0 +1,76 @@
+<!-- titre: Tableau de bord -->
+<!-- actif: tableau -->
+      <div class="a-entete">
+        <div>
+          <p class="a-fil">Pilotage</p>
+          <h1>Tableau de bord</h1>
+          <p class="a-sous">Activité de la boutique · <span id="libelle-periode">Aujourd'hui</span>, comparée à la période précédente.</p>
+        </div>
+        <div class="a-actions">
+          <button class="a-btn" type="button" data-demo="Maquette : export PDF / Excel du tableau de bord (Phase 4).">Exporter</button>
+          <a class="a-btn a-btn--or" href="commandes.html">Voir les commandes</a>
+        </div>
+      </div>
+
+      <div class="a-filtres" role="group" aria-label="Période" data-libelle="#libelle-periode">
+        <button type="button" aria-pressed="true">Aujourd'hui</button>
+        <button type="button" aria-pressed="false" data-texte="7 derniers jours">7 jours</button>
+        <button type="button" aria-pressed="false" data-texte="30 derniers jours">30 jours</button>
+        <button type="button" aria-pressed="false" data-texte="3 derniers mois">3 mois</button>
+        <button type="button" aria-pressed="false" data-texte="Année en cours">Année</button>
+        <button type="button" aria-pressed="false" data-demo="Maquette : choix d'une période personnalisée (calendrier) en Phase 4.">Personnalisée…</button>
+      </div>
+
+      <p class="a-bandeau"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        <span><b>Boutique pas encore ouverte.</b> Les indicateurs se rempliront avec les premières commandes. Les chiffres du prototype (ventes, clients, stocks) sont fictifs et ne sont visibles qu'en mode Annotations.</span></p>
+
+      <div class="a-kpis" data-note="Prototype : CA, panier moyen, commandes, taux de conversion, avec comparaison à la période précédente (valeurs fictives).">
+        <div class="a-kpi"><p>Chiffre d'affaires TTC</p><b>—</b><small>Encaissé et en attente</small></div>
+        <div class="a-kpi"><p>Commandes</p><b>0</b><small>Sur la période</small></div>
+        <div class="a-kpi"><p>Panier moyen</p><b>—</b><small>TTC</small></div>
+        <div class="a-kpi"><p>Taux de conversion</p><b>—</b><small>Mesure d'audience à configurer</small></div>
+      </div>
+
+      <div class="a-grille-2">
+        <section class="a-carte" aria-labelledby="t-ca">
+          <div class="a-carte__tete"><h2 id="t-ca">Chiffre d'affaires</h2><p>Période et période précédente</p></div>
+          <div class="a-graphe-vide">Le graphique apparaîtra avec les premières ventes.</div>
+        </section>
+        <section class="a-carte" aria-labelledby="t-statuts">
+          <div class="a-carte__tete"><h2 id="t-statuts">Commandes par statut</h2></div>
+          <ul class="a-liste" data-note="Prototype : Nouvelles 4 · Payées 6 · En préparation 5 · Expédiées 9 · Livrées 19 · Annulées 3 (fictif).">
+            <li>Nouvelles <span>0</span></li><li>Payées <span>0</span></li><li>En préparation <span>0</span></li><li>Expédiées <span>0</span></li><li>Livrées <span>0</span></li><li>Annulées / remboursées <span>0</span></li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="a-grille-2">
+        <section class="a-carte" aria-labelledby="t-dernieres">
+          <div class="a-carte__tete"><h2 id="t-dernieres">Dernières commandes</h2><a class="a-lien" href="commandes.html">Toutes les commandes</a></div>
+          <div class="a-table-defile" style="border:0;background:none">
+            <table class="a-table" data-note="Prototype : JRF-24117 à JRF-24113, clients fictifs (Awa Ndiaye, Claire Dumont…).">
+              <thead><tr><th scope="col">N°</th><th scope="col">Client</th><th scope="col" class="num">Total</th><th scope="col">Statut</th></tr></thead>
+              <tbody><tr><td class="a-vide" colspan="4"><b>Aucune commande</b>Les commandes passées sur le site s'afficheront ici.</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="a-carte" aria-labelledby="t-alertes">
+          <div class="a-carte__tete"><h2 id="t-alertes">Alertes stock</h2><a class="a-lien" href="stocks.html">Stocks</a></div>
+          <p class="a-vide-petit" data-note="Prototype : « Recharge — rupture », « GOWE 50 ml — 12 en stock, seuil 15 » (fictif).">Aucune alerte. Les ruptures et les produits sous leur seuil d'alerte apparaîtront ici dès que les stocks initiaux seront saisis.</p>
+        </section>
+      </div>
+
+      <div class="a-grille-3">
+        <section class="a-carte" aria-labelledby="t-produits">
+          <h2 id="t-produits">Ventes par produit</h2>
+          <div class="a-graphe-vide" style="height:9rem">Aucune vente</div>
+        </section>
+        <section class="a-carte" aria-labelledby="t-zones">
+          <h2 id="t-zones">Ventes par zone</h2>
+          <ul class="a-liste"><li>France <span>—</span></li><li>Europe <span>—</span></li><li>Sénégal <span>—</span></li><li>International <span>—</span></li></ul>
+        </section>
+        <section class="a-carte" aria-labelledby="t-activite">
+          <h2 id="t-activite">Activité récente</h2>
+          <p class="a-vide-petit" data-note="Prototype : journal d'activité (commandes, modifications produit, entrées de stock, demandes partenaires).">Les actions de l'équipe et les événements de la boutique (commandes, stocks, demandes partenaires) seront listés ici.</p>
+        </section>
+      </div>

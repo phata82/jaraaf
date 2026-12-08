@@ -1,0 +1,94 @@
+<!-- titre: Contenus du site -->
+<!-- actif: contenus -->
+      <div class="a-entete">
+        <div>
+          <p class="a-fil">Contenu</p>
+          <h1>Contenus du site</h1>
+          <p class="a-sous">Pages, articles du Journal, bandeaux et médias — FR et EN.</p>
+        </div>
+        <div class="a-actions">
+          <button class="a-btn" type="button" data-demo="Maquette : rédaction d'un article du Journal en Phase 4.">Nouvel article</button>
+          <button class="a-btn a-btn--or" type="button" data-demo="Maquette : création de page en Phase 4.">Nouvelle page</button>
+        </div>
+      </div>
+
+      <div class="a-onglets" role="tablist" aria-label="Contenus" data-hash>
+        <button type="button" role="tab" id="o-pages" aria-controls="p-pages" aria-selected="true">Pages</button>
+        <button type="button" role="tab" id="o-editeur" aria-controls="p-editeur" aria-selected="false" tabindex="-1">Éditeur — Accueil</button>
+        <button type="button" role="tab" id="o-journal" aria-controls="p-journal" aria-selected="false" tabindex="-1">Journal</button>
+        <button type="button" role="tab" id="o-bandeaux" aria-controls="p-bandeaux" aria-selected="false" tabindex="-1">Bandeaux et menus</button>
+      </div>
+
+      <div role="tabpanel" id="p-pages" aria-labelledby="o-pages">
+        <div class="a-table-defile">
+          <table class="a-table">
+            <thead><tr><th scope="col">Page</th><th scope="col">Adresse</th><th scope="col">Langues</th><th scope="col">Statut</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody>
+              <tr><td>Accueil</td><td>/</td><td>FR</td><td><span class="badge badge--or">Maquette</span></td><td><button class="a-lien" type="button" data-ouvrir-onglet="o-editeur">Modifier</button></td></tr>
+              <tr><td>La Maison</td><td>/maison</td><td>FR</td><td><span class="badge badge--or">Maquette</span></td><td><a class="a-lien" href="../maison.html">Voir</a></td></tr>
+              <tr><td>Nos créations</td><td>/creations</td><td>FR</td><td><span class="badge badge--or">Maquette</span></td><td><a class="a-lien" href="../creations.html">Voir</a></td></tr>
+              <tr><td>GOWE</td><td>/gowe</td><td>FR</td><td><span class="badge badge--or">Maquette</span></td><td><a class="a-lien" href="produit.html">Fiche produit</a></td></tr>
+              <tr><td>Boutique</td><td>/boutique</td><td>FR</td><td><span class="badge badge--or">Maquette</span></td><td><a class="a-lien" href="../boutique.html">Voir</a></td></tr>
+              <tr><td>Journal</td><td>/journal</td><td>FR</td><td><span class="badge badge--or">Maquette</span></td><td><a class="a-lien" href="../journal.html">Voir</a></td></tr>
+              <tr><td>Espace professionnel</td><td>/professionnels</td><td>FR</td><td><span class="badge badge--or">Maquette</span></td><td><a class="a-lien" href="../professionnels.html">Voir</a></td></tr>
+              <tr><td>Contact</td><td>/contact</td><td>FR</td><td><span class="badge badge--or">Maquette</span></td><td><a class="a-lien" href="../contact.html">Voir</a></td></tr>
+              <tr><td>Mentions légales, CGV, Confidentialité, Cookies</td><td>—</td><td>—</td><td><span class="badge badge--rouge">À rédiger</span></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="p-editeur" aria-labelledby="o-editeur" hidden>
+        <div class="a-fiche">
+          <section class="a-carte">
+            <div class="a-carte__tete"><h2>Accueil — blocs</h2><div class="a-filtres" role="group" aria-label="Langue"><button type="button" aria-pressed="true">FR</button><button type="button" aria-pressed="false">EN</button></div></div>
+            <ul class="a-blocs" data-note="Prototype : éditeur par blocs (glisser-déposer, activer / masquer chaque bloc).">
+              <li><span class="poignee" aria-hidden="true">⋮⋮</span><span>Bloc 1 · Bannière — « GOWE : une mémoire que l'on porte »</span><input class="a-inter" type="checkbox" checked aria-label="Afficher le bloc 1"></li>
+              <li><span class="poignee" aria-hidden="true">⋮⋮</span><span>Bloc 2 · Manifeste de la Maison</span><input class="a-inter" type="checkbox" checked aria-label="Afficher le bloc 2"></li>
+              <li><span class="poignee" aria-hidden="true">⋮⋮</span><span>Bloc 3 · Produit mis en avant — GOWE</span><input class="a-inter" type="checkbox" checked aria-label="Afficher le bloc 3"></li>
+              <li><span class="poignee" aria-hidden="true">⋮⋮</span><span>Bloc 4 · Univers</span><input class="a-inter" type="checkbox" checked aria-label="Afficher le bloc 4"></li>
+              <li><span class="poignee" aria-hidden="true">⋮⋮</span><span>Bloc 5 · Journal</span><input class="a-inter" type="checkbox" checked aria-label="Afficher le bloc 5"></li>
+              <li><span class="poignee" aria-hidden="true">⋮⋮</span><span>Bloc 6 · Engagements et lettre</span><input class="a-inter" type="checkbox" checked aria-label="Afficher le bloc 6"></li>
+            </ul>
+            <button class="a-btn" type="button" style="margin-top:1rem" data-demo="Maquette : ajout de bloc (texte, image, produit, citation) en Phase 4.">+ Ajouter un bloc</button>
+          </section>
+          <div class="a-cote">
+            <section class="a-carte">
+              <h2>Publication</h2>
+              <ul class="a-liste"><li>Statut <span class="badge badge--or">Maquette</span></li><li>Version en ligne <span>—</span></li></ul>
+              <div class="a-actions" style="margin-top:1rem"><a class="a-btn" href="../index.html">Aperçu</a><button class="a-btn a-btn--or" type="button" data-demo="Maquette : publication (avec historique des versions) en Phase 4.">Publier</button></div>
+            </section>
+            <section class="a-carte">
+              <h2>Référencement</h2>
+              <div class="a-form">
+                <div class="a-champ"><label for="seo-t">Titre SEO</label><input id="seo-t" value="JARAAF — Les parfums de la mémoire"></div>
+                <div class="a-champ"><label for="seo-d">Description</label><textarea id="seo-d">Maison de parfumerie de niche. GOWE, première création : une mémoire que l'on porte.</textarea></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="p-journal" aria-labelledby="o-journal" hidden>
+        <div class="a-table-defile">
+          <table class="a-table" data-note="Prototype : articles fictifs (« Le santal, mémoire tiède », « La cour, après la pluie »…).">
+            <thead><tr><th scope="col">Article</th><th scope="col">Rubrique</th><th scope="col">Auteur</th><th scope="col">Statut</th></tr></thead>
+            <tbody>
+              <tr><td>Histoires &amp; inspirations</td><td>Matières</td><td class="a-confirmer">À définir</td><td><span class="badge">À rédiger</span></td></tr>
+              <tr><td>Patrimoine olfactif africain</td><td>Lieux</td><td class="a-confirmer">À définir</td><td><span class="badge">À rédiger</span></td></tr>
+              <tr><td>Coulisses de la création</td><td>Rencontres</td><td class="a-confirmer">À définir</td><td><span class="badge">À rédiger</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="p-bandeaux" aria-labelledby="o-bandeaux" hidden>
+        <section class="a-carte">
+          <h2>Bandeau d'annonce</h2>
+          <form class="a-form" data-a-demo="Maquette : bandeau vérifié, non publié." novalidate>
+            <div class="a-champ"><label for="b-txt">Texte *</label><input id="b-txt" required value="GOWE · Première création de la Maison JARAAF" data-note="Prototype : « Livraison offerte en France dès 150 € · Échantillon GOWE offert » (offres à confirmer)."><span class="a-erreur"></span></div>
+            <label class="a-case"><input type="checkbox" checked> Afficher sur toutes les pages</label>
+            <button class="a-btn a-btn--or" type="submit" style="justify-self:start">Enregistrer</button>
+          </form>
+        </section>
+      </div>

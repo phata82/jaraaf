@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Connexion · Back-office JARAAF</title>
+  <meta name="theme-color" content="#0E0C0A">
+  <link rel="icon" href="../assets/img/embleme-or.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/maquette.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin" data-page="connexion">
+  <!-- Fichier généré par outils/generer-admin.sh à partir de src/admin/connexion.html : modifier la source, pas ce fichier. -->
+  <main class="a-connexion" id="contenu">
+    <section class="a-connexion__visuel" aria-label="JARAAF">
+      <img class="fond" src="../assets/img/JARAAF_photo_4_visuel_editorial.png" alt="">
+      <img class="logo" src="../assets/img/logo-or.png" alt="JARAAF" width="88" height="88">
+      <div>
+        <p class="surtitre">Back-office</p>
+        <h1>La Maison,<br><em>en coulisses</em></h1>
+        <p>Commandes, stocks, clients, contenus : tout le pilotage de la boutique JARAAF, au même endroit.</p>
+      </div>
+      <p style="font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--or)">Maquette · aucune donnée réelle</p>
+    </section>
+
+    <section class="a-connexion__form" aria-label="Connexion">
+      <form class="a-connexion__boite" data-connexion novalidate>
+        <h2>Connexion</h2>
+        <p>Réservé à l'équipe JARAAF.</p>
+        <div class="a-champ"><label for="c-email">E-mail</label><input id="c-email" type="email" autocomplete="username" required><span class="a-erreur" aria-live="polite"></span></div>
+        <div class="a-champ"><label for="c-mdp">Mot de passe</label><input id="c-mdp" type="password" autocomplete="current-password"><small>Maquette : aucun mot de passe n'est vérifié ni enregistré.</small></div>
+        <div class="a-connexion__ligne">
+          <label class="a-case"><input type="checkbox"> Rester connecté</label>
+          <button class="a-lien" type="button" data-demo="Maquette : la réinitialisation du mot de passe enverra un lien par e-mail (Phase 4).">Mot de passe oublié ?</button>
+        </div>
+        <button class="a-btn a-btn--or a-btn--large" type="submit">Se connecter</button>
+        <p class="a-bandeau" data-note="Prototype : blocage après plusieurs échecs (« Il vous reste 4 tentatives »). Règle à confirmer dans Paramètres › Sécurité.">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+          <span>Démonstration : saisissez n'importe quelle adresse e-mail pour passer à la double authentification.</span>
+        </p>
+        <a class="a-retour" href="../index.html">← Retour au site</a>
+      </form>
+
+      <form class="a-connexion__boite" data-deux-etapes hidden novalidate>
+        <h2>Vérification en deux étapes</h2>
+        <p>Saisissez le code à 6 chiffres de votre application d'authentification.</p>
+        <fieldset style="border:0;margin:0;padding:0">
+          <legend class="sr-only">Code de vérification</legend>
+          <div class="a-code">
+            <input inputmode="numeric" maxlength="1" aria-label="Chiffre 1" autocomplete="one-time-code"><input inputmode="numeric" maxlength="1" aria-label="Chiffre 2"><input inputmode="numeric" maxlength="1" aria-label="Chiffre 3"><input inputmode="numeric" maxlength="1" aria-label="Chiffre 4"><input inputmode="numeric" maxlength="1" aria-label="Chiffre 5"><input inputmode="numeric" maxlength="1" aria-label="Chiffre 6">
+          </div>
+        </fieldset>
+        <span class="a-erreur" aria-live="polite"></span>
+        <button class="a-btn a-btn--or a-btn--large" type="submit">Valider</button>
+        <p class="a-bandeau"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>Démonstration : six chiffres quelconques ouvrent le tableau de bord. Aucune vérification n'est faite.</span></p>
+        <button class="a-lien" type="button" data-retour-connexion style="justify-self:start">← Changer d'adresse</button>
+      </form>
+    </section>
+  </main>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <button class="bascule-notes" type="button" aria-pressed="false">Annotations</button>
+  <script src="../assets/js/admin.js" defer></script>
+</body>
+</html>

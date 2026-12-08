@@ -1,0 +1,58 @@
+<!-- titre: Livraisons -->
+<!-- actif: livraisons -->
+      <div class="a-entete">
+        <div>
+          <p class="a-fil">Opérations</p>
+          <h1>Livraisons</h1>
+          <p class="a-sous">Expéditions, zones, tarifs et transporteurs.</p>
+        </div>
+        <div class="a-actions">
+          <button class="a-btn a-btn--or" type="button" data-demo="Maquette : création d'une expédition et du bon de livraison en Phase 4.">Créer une expédition</button>
+        </div>
+      </div>
+
+      <div class="a-onglets" role="tablist" aria-label="Livraisons" data-hash>
+        <button type="button" role="tab" id="o-expeditions" aria-controls="p-expeditions" aria-selected="true">Expéditions</button>
+        <button type="button" role="tab" id="o-zones" aria-controls="p-zones" aria-selected="false" tabindex="-1">Zones et tarifs</button>
+        <button type="button" role="tab" id="o-transporteurs" aria-controls="p-transporteurs" aria-selected="false" tabindex="-1">Transporteurs</button>
+      </div>
+
+      <div role="tabpanel" id="p-expeditions" aria-labelledby="o-expeditions" style="display:grid;gap:1.5rem">
+        <div class="a-kpis">
+          <div class="a-kpi"><p>France</p><b>0</b><small>expédition</small></div>
+          <div class="a-kpi"><p>Europe</p><b>0</b><small>expédition</small></div>
+          <div class="a-kpi"><p>Sénégal</p><b>0</b><small>expédition</small></div>
+          <div class="a-kpi"><p>International</p><b>0</b><small>expédition</small></div>
+        </div>
+        <div class="a-table-defile">
+          <table class="a-table" data-note="Prototype : expéditions fictives (DHL Express, Colissimo, numéros de suivi fictifs).">
+            <thead><tr><th scope="col">Commande</th><th scope="col">Client</th><th scope="col">Zone</th><th scope="col">Transporteur</th><th scope="col">N° de suivi</th><th scope="col">Statut</th></tr></thead>
+            <tbody><tr><td class="a-vide" colspan="6"><b>Aucune expédition</b>Les commandes payées à préparer apparaîtront ici.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="p-zones" aria-labelledby="o-zones" hidden style="display:grid;gap:1.5rem">
+        <div class="a-table-defile">
+          <table class="a-table" data-note="Prototype : France 0–14 € (gratuit dès 150 €), Europe 19 € (dès 250 €), Sénégal 25 € (dès 300 €), International 35 €, DOM-TOM 22 € — tarifs fictifs.">
+            <thead><tr><th scope="col">Zone</th><th scope="col">Pays</th><th scope="col">Transporteur</th><th scope="col">Délai</th><th scope="col" class="num">Tarif</th><th scope="col" class="num">Gratuit dès</th><th scope="col">Active</th></tr></thead>
+            <tbody>
+              <tr><td>France métropolitaine</td><td>France</td><td class="a-confirmer">À confirmer</td><td class="a-confirmer">À confirmer</td><td class="num a-confirmer">À confirmer</td><td class="num a-confirmer">À confirmer</td><td><input class="a-inter" type="checkbox" aria-label="Activer la zone France" disabled></td></tr>
+              <tr><td>Europe</td><td>UE, Royaume-Uni, Suisse</td><td class="a-confirmer">À confirmer</td><td class="a-confirmer">À confirmer</td><td class="num a-confirmer">À confirmer</td><td class="num a-confirmer">À confirmer</td><td><input class="a-inter" type="checkbox" aria-label="Activer la zone Europe" disabled></td></tr>
+              <tr><td>Sénégal</td><td>Sénégal</td><td class="a-confirmer">À confirmer</td><td class="a-confirmer">À confirmer</td><td class="num a-confirmer">À confirmer</td><td class="num a-confirmer">À confirmer</td><td><input class="a-inter" type="checkbox" aria-label="Activer la zone Sénégal" disabled></td></tr>
+              <tr><td>International</td><td>Autres pays</td><td class="a-confirmer">À confirmer</td><td class="a-confirmer">À confirmer</td><td class="num a-confirmer">À confirmer</td><td class="num">—</td><td><input class="a-inter" type="checkbox" aria-label="Activer la zone International" disabled></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="a-bandeau a-bandeau--alerte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>
+          <span>Parfums : transport de liquides inflammables réglementé. Les transporteurs et les pays ouverts sont à valider avec la Maison avant activation des zones. Ces zones alimentent l'étape Livraison du site.</span></p>
+      </div>
+
+      <div role="tabpanel" id="p-transporteurs" aria-labelledby="o-transporteurs" hidden>
+        <div class="a-table-defile">
+          <table class="a-table">
+            <thead><tr><th scope="col">Transporteur</th><th scope="col">Zones</th><th scope="col">Connexion</th><th scope="col">Statut</th></tr></thead>
+            <tbody><tr><td class="a-vide" colspan="4"><b>Aucun transporteur</b>Contrats et transporteurs à choisir par la Maison (étiquettes et suivi via leur API ou un agrégateur).</td></tr></tbody>
+          </table>
+        </div>
+      </div>

@@ -1,0 +1,36 @@
+<!-- titre: Clients -->
+<!-- actif: clients -->
+      <div class="a-entete">
+        <div>
+          <p class="a-fil">Ventes</p>
+          <h1>Clients</h1>
+          <p class="a-sous">Aucun client pour le moment.</p>
+        </div>
+        <div class="a-actions">
+          <button class="a-btn" type="button" data-demo="Maquette : export des clients (avec consentement RGPD) en Phase 4.">Exporter</button>
+          <button class="a-btn a-btn--or" type="button" data-demo="Maquette : ajout manuel d'un client en Phase 4.">Ajouter un client</button>
+        </div>
+      </div>
+
+      <div class="a-kpis" data-note="Prototype : 212 clients, 31 nouveaux, fidèles, valeur vie moyenne, part hors France (fictif).">
+        <div class="a-kpi"><p>Clients actifs</p><b>0</b></div>
+        <div class="a-kpi"><p>Fidèles (3+ commandes)</p><b>0</b></div>
+        <div class="a-kpi"><p>Valeur vie moyenne</p><b>—</b></div>
+        <div class="a-kpi"><p>Hors France</p><b>—</b></div>
+      </div>
+
+      <div class="a-barre">
+        <div class="a-filtres" role="group" aria-label="Segment">
+          <button type="button" aria-pressed="true">Tous</button><button type="button" aria-pressed="false">Nouveaux</button><button type="button" aria-pressed="false">Fidèles</button><button type="button" aria-pressed="false">Inactifs</button><button type="button" aria-pressed="false">Abonnés à la lettre</button>
+        </div>
+        <label class="a-cherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">Rechercher</span><input type="search" placeholder="Nom, e-mail…"></label>
+      </div>
+
+      <div class="a-table-defile">
+        <table class="a-table" data-note="Prototype : clients fictifs (Claire Dumont, Awa Ndiaye, Julien Mercier…). Non repris.">
+          <thead><tr><th scope="col">Client</th><th scope="col">Pays</th><th scope="col">Ville</th><th scope="col" class="num">Commandes</th><th scope="col" class="num">Total dépensé</th><th scope="col">Segment</th></tr></thead>
+          <tbody><tr><td class="a-vide" colspan="6"><b>Aucun client</b>Les comptes clients et les acheteurs sans compte apparaîtront ici.</td></tr></tbody>
+        </table>
+      </div>
+      <p class="a-bandeau"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <span>Données personnelles : accès limité par rôle, export journalisé, droit à l'effacement et à la portabilité traités depuis la fiche client (RGPD).</span></p>
