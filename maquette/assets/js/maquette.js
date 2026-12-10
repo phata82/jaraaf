@@ -425,6 +425,83 @@
     });
   });
 
+  // Conseiller JARAAF : démonstration avec réponses préenregistrées, sans IA.
+  // Aucune caractéristique, aucun prix ni délai n'est inventé : ce qui n'est pas validé reste « à confirmer ».
+  const conseiller = document.querySelector('[data-conseiller]');
+  if (conseiller) {
+    const bulle = conseiller.querySelector('[data-conseiller-ouvrir]');
+    const panneau = conseiller.querySelector('.conseiller__panneau');
+    const fil = conseiller.querySelector('[data-conseiller-fil]');
+    const choix = conseiller.querySelector('[data-conseiller-choix]');
+    const form = conseiller.querySelector('[data-conseiller-form]');
+    const champ = form.querySelector('input');
+    const AC = (t) => `<span class="a-confirmer">${t}</span>`;
+    const ACCUEIL = ['parfum', 'cadeau', 'livraison', 'suivi', 'maison'];
+    const SCENARIO = {
+      parfum: { q: 'Trouver mon parfum', r: ['Avec plaisir. Quelles atmosphères vous attirent ?'], suite: ['bois', 'epices', 'frais'] },
+      bois: { q: 'Boisé et fumé', r: null, suite: ['gowe', 'echantillon', 'accueil'] },
+      epices: { q: 'Chaud et épicé', r: null, suite: ['gowe', 'echantillon', 'accueil'] },
+      frais: { q: 'Frais et lumineux', r: null, suite: ['gowe', 'echantillon', 'accueil'] },
+      gowe: { q: 'Découvrir GOWE', r: ['GOWE est la première création de la Maison : « une mémoire que l\'on porte ».', '<a href="gowe.html">Voir la fiche GOWE</a>'], suite: ['echantillon', 'accueil'] },
+      echantillon: { q: 'Essayer avant d\'acheter', r: [`Un format d'essai est envisagé dans la boutique : contenance et prix ${AC('à confirmer')}.`, '<a href="boutique.html">Voir la boutique</a>'], suite: ['accueil'] },
+      cadeau: { q: 'Offrir un parfum', r: [`Un coffret est prévu dans la boutique ; son contenu et son prix sont ${AC('à confirmer')}.`, '<a href="boutique.html">Voir la boutique</a>'], suite: ['accueil'] },
+      livraison: { q: 'Livraison et retours', r: [`Les zones, délais et tarifs de livraison sont ${AC('à confirmer')} par la Maison. Les conditions de retour figureront dans les conditions générales de vente.`], suite: ['maison', 'accueil'] },
+      suivi: { q: 'Suivre ma commande', r: ['Votre numéro de commande et votre adresse e-mail suffisent.', '<a href="suivi.html">Suivre une commande</a>'], suite: ['accueil'] },
+      maison: { q: 'Parler à la Maison', r: ['Notre équipe vous répondra personnellement.', '<a href="contact.html">Écrire à la Maison</a>'], suite: ['accueil'] },
+      accueil: { q: 'Autre question', r: ['Que puis-je faire pour vous ?'], suite: ACCUEIL },
+    };
+    const AMBIANCE = [`La composition olfactive de GOWE est ${AC('à confirmer')} : je ne peux pas encore vous dire si elle correspond à cette envie.`, 'Je préfère ne rien affirmer avant que la Maison ne l\'ait validée.'];
+
+    const message = (lignes, qui) => {
+      const m = document.createElement('div');
+      m.className = `conseiller__msg conseiller__msg--${qui}`;
+      if (qui === 'client') { const p = document.createElement('p'); p.textContent = lignes; m.append(p); }
+      else m.innerHTML = lignes.map((l) => `<p>${l}</p>`).join('');
+      fil.append(m);
+      fil.scrollTop = fil.scrollHeight;
+    };
+    const proposer = (cles) => {
+      choix.replaceChildren(...cles.map((c) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = SCENARIO[c].q;
+        b.addEventListener('click', () => repondre(c));
+        return b;
+      }));
+    };
+    const repondre = (cle) => {
+      const s = SCENARIO[cle];
+      message(s.q, 'client');
+      choix.replaceChildren();
+      setTimeout(() => { message(s.r || AMBIANCE, 'maison'); proposer(s.suite); }, 450);
+    };
+    let demarre = false;
+    const ouvrir = (on) => {
+      panneau.hidden = !on;
+      bulle.setAttribute('aria-expanded', String(on));
+      conseiller.classList.toggle('est-ouvert', on);
+      if (on && !demarre) {
+        demarre = true;
+        message(['Bonjour, je suis le conseiller de la Maison JARAAF.', 'Je peux vous orienter vers nos créations, la boutique ou le suivi de commande.'], 'maison');
+        proposer(ACCUEIL);
+      }
+      if (on) champ.focus({ preventScroll: true }); else bulle.focus({ preventScroll: true });
+    };
+    bulle.addEventListener('click', () => ouvrir(panneau.hidden));
+    conseiller.querySelector('[data-conseiller-fermer]').addEventListener('click', () => ouvrir(false));
+    conseiller.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panneau.hidden) ouvrir(false); });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const texte = champ.value.trim();
+      if (!texte) return;
+      message(texte, 'client');
+      champ.value = '';
+      setTimeout(() => {
+        message(['Dans la version finale, un conseiller IA répondra ici à partir des seules informations validées par la Maison.', 'Pour cette démonstration, choisissez l\'une des suggestions.'], 'maison');
+        proposer(ACCUEIL);
+      }, 450);
+    });
+  }
+
   // Annotations de maquette (contenus à confirmer)
   const bascule = document.querySelector('.bascule-notes');
   const setNotes = (on) => { doc.classList.toggle('annotations', on); bascule.setAttribute('aria-pressed', String(on)); };

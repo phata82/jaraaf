@@ -256,6 +256,29 @@
     <button class="lien-simple ajout__continuer" type="button" data-fermer>Continuer mes achats <span class="fleche"></span></button>
   </dialog>
 
+  <div class="conseiller" data-conseiller data-note="Démonstration : réponses préenregistrées, sans IA. Version finale : assistant IA (Claude) répondant uniquement à partir des informations validées par la Maison, via une fonction serveur.">
+    <button class="conseiller__bulle" type="button" aria-expanded="false" aria-controls="conseiller-panneau" data-conseiller-ouvrir>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4v-14z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>
+      <span>Conseiller</span>
+    </button>
+    <section class="conseiller__panneau" id="conseiller-panneau" aria-labelledby="conseiller-titre" hidden>
+      <header class="conseiller__tete">
+        <div>
+          <h2 id="conseiller-titre">Conseiller JARAAF</h2>
+          <p>Démonstration · réponses préenregistrées</p>
+        </div>
+        <button class="conseiller__fermer" type="button" aria-label="Fermer le conseiller" data-conseiller-fermer>×</button>
+      </header>
+      <div class="conseiller__fil" role="log" aria-live="polite" data-conseiller-fil></div>
+      <div class="conseiller__choix" data-conseiller-choix></div>
+      <form class="conseiller__saisie" data-conseiller-form>
+        <label class="sr-only" for="conseiller-message">Votre question</label>
+        <input id="conseiller-message" type="text" placeholder="Posez votre question…" autocomplete="off">
+        <button type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <p class="conseiller__mention">Les réponses s'appuieront uniquement sur les informations validées par la Maison.</p>
+    </section>
+  </div>
   <div class="toast" role="status" aria-live="polite"></div>
   <button class="bascule-notes" type="button" aria-pressed="false">Annotations</button>
   <script src="assets/js/maquette.js" defer></script>
