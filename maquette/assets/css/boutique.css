@@ -327,3 +327,26 @@ body[data-page="commande"] .conseiller { display: none; }
   .conseiller__msg { animation: conseiller-entree .35s var(--doux); }
   @keyframes conseiller-entree { from { opacity: 0; transform: translateY(6px); } }
 }
+
+/* Accueil : cadrage du visuel GOWE (portrait) dans la bannière */
+@media (max-width: 1023px) {
+  body[data-page="index"] .banniere__media { left: 0; right: 0; bottom: auto; width: 100%; height: 66svh; aspect-ratio: auto; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 70%, transparent 100%); }
+  body[data-page="index"] .banniere__media img { object-position: 42% 20%; }
+}
+@media (min-width: 1024px) {
+  body[data-page="index"] .banniere__media { top: 5.5rem; }
+}
+@media (max-width: 1023px) {
+  body[data-page="index"] .banniere__media { top: 5rem; height: 54svh; }
+  body[data-page="index"] .banniere__media img { object-position: 42% 40%; }
+}
+@media (max-width: 719px) {
+  body[data-page="index"] .banniere__media { top: 4.5rem; height: 42svh; }
+}
+@media (max-width: 719px) {
+  /* Mobile (prototype) : visuel au-dessus du texte, sans superposition */
+  body[data-page="index"] .banniere { flex-direction: column; justify-content: flex-start; align-items: stretch; min-height: 0; padding-top: 5.25rem; }
+  body[data-page="index"] .banniere__media { position: relative; top: auto; height: auto; aspect-ratio: 1 / 1; margin: 0 calc(var(--marge) * -1) 1.5rem; width: auto; max-width: none; }
+  body[data-page="index"] .banniere__media img { object-position: 45% 30%; }
+  body[data-page="index"] .banniere__voile { background: linear-gradient(180deg, rgba(14,12,10,.5) 0%, rgba(14,12,10,0) 14%); }
+}
