@@ -71,7 +71,7 @@
   // Le jour venu, renseigner prix (en euros TTC) suffit : totaux et TVA se calculent seuls.
   const IMG = 'assets/img/';
   const CATALOGUE = {
-    'gowe-1':      { nom: 'GOWE', detail: 'Format principal · contenance à confirmer', prix: null, img: IMG + 'JARAAF_photo_2_flacon_coffret.png', pos: '62% 50%' },
+    'gowe-1':      { nom: 'GOWE', detail: 'Format principal · contenance à confirmer', prix: null, img: IMG + 'JARAAF_gowe_flacon.jpg', pos: '50% 42%' },
     'gowe-2':      { nom: 'GOWE', detail: 'Second format · contenance à confirmer', prix: null, img: IMG + 'JARAAF_photo_1_banniere_accueil.png', pos: '100% 50%' },
     'coffret':     { nom: 'Coffret', detail: 'Composition à confirmer', prix: null, img: IMG + 'JARAAF_photo_2_flacon_coffret.png', pos: '30% 50%' },
     'echantillon': { nom: 'Échantillon GOWE', detail: 'Format à confirmer', prix: null, img: IMG + 'JARAAF_photo_3_univers_olfactif.png', pos: '68% 50%' },

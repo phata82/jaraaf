@@ -262,7 +262,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   margin-right: -.5em;
 }
 .gowe__media { position: relative; }
-.gowe__media img { width: 100%; aspect-ratio: 765 / 508; object-fit: cover; }
+.gowe__media img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
 .gowe__cadre { position: absolute; inset: clamp(-1.25rem, -2vw, -.6rem) clamp(.6rem, 2vw, 1.25rem) clamp(.6rem, 2vw, 1.25rem) clamp(-1.25rem, -2vw, -.6rem); border: 1px solid rgba(122, 90, 54, .35); pointer-events: none; }
 .fiche { display: grid; grid-template-columns: 1fr 1fr; margin: 2.5rem 0; border-top: 1px solid rgba(42,35,28,.16); }
 .fiche div { padding: 1.1rem 0; border-bottom: 1px solid rgba(42,35,28,.16); }
